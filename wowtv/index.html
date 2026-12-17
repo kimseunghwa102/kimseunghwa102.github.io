@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WOW TV 와우티비</title>
+<meta name="description" content="WOW TV(와우티비) — 전 세계 무료 라이브 TV 채널과 라디오를 나라별·장르별로 골라 바로 보는 사이트.">
+<meta name="theme-color" content="#0c0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0d12;--p1:#14161e;--p2:#1c1f2a;--line:#2a2e3c;--ink:#f3f4f8;--mute:#9aa0b4;--red:#ff2d55;--yel:#ffd60a;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:var(--sab)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+a{color:var(--yel)}
+.logo{font-family:"Black Han Sans",sans-serif;letter-spacing:.5px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(12,13,18,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:var(--sat)}
+.bar{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);flex:none}
+.brand .mark{width:38px;height:28px;border-radius:7px;background:var(--red);display:grid;place-items:center;font-size:15px;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.brand b{font-size:24px;line-height:1}
+.brand b i{font-style:normal;color:var(--yel)}
+.tabs{display:flex;gap:4px;background:var(--p1);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.tabs button{padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mute);min-height:34px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.search{flex:1;position:relative}
+.search input{width:100%;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--p1);padding:0 14px 0 38px;font-size:16px;outline:none}
+.search input:focus{border-color:var(--yel)}
+.search svg{position:absolute;left:12px;top:11px;opacity:.6}
+.ib{height:40px;min-width:40px;padding:0 12px;border-radius:999px;background:var(--p1);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;flex:none}
+.ib:hover{border-color:var(--mute)}
+.ib.on{color:var(--yel);border-color:var(--yel)}
+@media(max-width:760px){.bar{flex-wrap:wrap}.search{order:5;flex-basis:100%}.brand b{font-size:21px}.ib .t{display:none}}
+
+main{max-width:1320px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:0 0 16px;gap:0}}
+
+.stage{position:sticky;top:76px}
+@media(max-width:900px){.stage{position:sticky;top:calc(var(--hh,108px));z-index:10;background:var(--bg)}}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+@media(max-width:900px){.screen{border-radius:0;border-left:0;border-right:0}}
+video{width:100%;height:100%;display:block;background:#000}
+.idle,.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.idle{background:radial-gradient(120% 90% at 30% 20%,#3a0d1c 0,#0c0d12 60%),#0c0d12;overflow:hidden}
+.idle .big{font-family:"Black Han Sans",sans-serif;font-size:clamp(54px,12vw,120px);line-height:.95;color:var(--ink)}
+.idle .big span{color:var(--red)}
+.idle p{margin:10px 0 16px;color:var(--mute);font-size:15px}
+.idle .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px);pointer-events:none}
+.idle .bars{position:absolute;left:0;right:0;bottom:0;height:12px;display:flex}
+.idle .bars i{flex:1}
+.cta{background:var(--red);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.cta.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.msg{background:rgba(0,0,0,.82);z-index:3}
+.msg h3{margin:0 0 6px;font-size:18px}
+.msg p{margin:0 0 14px;color:var(--mute);font-size:14px;max-width:420px}
+.msg .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.spin{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}
+.spin i{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:var(--yel);animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.radio-art{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(100% 100% at 50% 0,#2a2205 0,#0c0d12 70%);z-index:1}
+.radio-art img{width:120px;height:120px;object-fit:contain;border-radius:20px;background:#fff1;padding:10px}
+.radio-art .eq{display:flex;gap:5px;align-items:end;height:40px;margin-top:16px;justify-content:center}
+.radio-art .eq i{width:6px;background:var(--yel);border-radius:3px;animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{height:8px}50%{height:40px}}
+@media(prefers-reduced-motion:reduce){.spin i,.radio-art .eq i{animation:none}}
+
+.now{display:flex;align-items:center;gap:12px;padding:14px 2px 0}
+@media(max-width:900px){.now{padding:10px 16px}}
+.now .lg{width:52px;height:52px;border-radius:12px;background:var(--p2);display:grid;place-items:center;flex:none;overflow:hidden}
+.now .lg img{width:100%;height:100%;object-fit:contain;padding:6px}
+.now h2{margin:0;font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now .sub{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now .acts{margin-left:auto;display:flex;gap:6px;flex:none}
+.now .acts .ib{padding:0 10px}
+@media(max-width:520px){.now .acts .ib.opt{display:none}}
+
+.side{display:flex;flex-direction:column;gap:12px}
+@media(max-width:900px){.side{padding:8px 16px 0}}
+.pick{display:flex;gap:8px;align-items:center}
+.pick .country{flex:1;justify-content:flex-start;height:48px;border-radius:12px;font-size:16px;font-weight:700;padding:0 14px}
+.pick .country .fl{font-size:22px}
+.pick .country .cnt{margin-left:auto;color:var(--mute);font-weight:400;font-size:13px}
+.mode{display:flex;gap:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:999px;background:var(--p1);border:1px solid var(--line);font-size:14px;color:var(--mute);min-height:36px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#111;font-weight:700}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.head h3{margin:0;font-size:15px}
+.head span{color:var(--mute);font-size:13px}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-height:calc(100vh - 290px);overflow-y:auto;padding-right:4px;overscroll-behavior:contain}
+@media(max-width:900px){.list{max-height:none;overflow:visible;padding:0}}
+.ch{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--p1);border:1px solid transparent;text-align:left;width:100%;min-height:60px}
+.ch:hover{border-color:var(--line)}
+.ch.cur{border-color:var(--red);background:#2a1019}
+.ch .lg{width:44px;height:44px;border-radius:10px;background:#fff1;display:grid;place-items:center;flex:none;overflow:hidden;font-weight:700;color:var(--mute);font-size:15px}
+.ch .lg img{width:100%;height:100%;object-fit:contain;padding:4px}
+.ch .nm{flex:1;overflow:hidden}
+.ch .nm b{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .nm small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:5px;background:var(--p2);color:var(--mute);margin-right:4px}
+.tag.geo{color:#ffb4c2;background:#3b1520}
+.star{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--mute)}
+.star.on{color:var(--yel)}
+.empty{padding:28px 12px;text-align:center;color:var(--mute);background:var(--p1);border-radius:12px}
+.more{width:100%;padding:12px;border-radius:12px;background:var(--p2);font-weight:500;min-height:44px}
+
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+@media(min-width:760px){.sheet{align-items:center}}
+.sheet .box{background:var(--p1);width:min(760px,100%);max-height:86vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;border:1px solid var(--line);padding-bottom:var(--sab)}
+@media(min-width:760px){.sheet .box{border-radius:18px}}
+.sheet .top{display:flex;gap:8px;align-items:center;padding:14px}
+.sheet .top h3{margin:0;font-size:18px;flex:none}
+.sheet .top input{flex:1;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;outline:none}
+.grid{overflow-y:auto;padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.cty{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;background:var(--p2);text-align:left;min-height:48px}
+.cty[aria-pressed=true]{outline:2px solid var(--yel)}
+.cty .fl{font-size:22px;flex:none}
+.cty span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{border-top:1px solid var(--line);margin-top:24px}
+footer .in{max-width:1320px;margin:0 auto;padding:22px 16px 30px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer .in div{max-width:720px}
+footer .brand b{font-size:20px}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="bar">
+    <a class="brand" href="#" id="home"><span class="mark logo">W</span><b class="logo">WOW<i>TV</i></b></a>
+    <div class="tabs" role="group" aria-label="모드">
+      <button id="tTv" aria-pressed="true">TV</button>
+      <button id="tRadio" aria-pressed="false">라디오</button>
+    </div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="채널 검색" autocomplete="off" aria-label="채널 검색"></label>
+    <button class="ib" id="bFav" aria-label="즐겨찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg><span class="t">즐겨찾기</span></button>
+    <button class="ib" id="bRand" aria-label="랜덤 채널"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7h3c4 0 6 10 10 10h5M3 17h3c1.6 0 2.8-1.6 3.9-3.6M14 9.6C15.1 8 16.3 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span class="t">랜덤</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="stage" id="stage">
+    <div class="screen" id="screen">
+      <video id="v" playsinline controls x-webkit-airplay="allow" preload="none"></video>
+      <div class="idle" id="idle">
+        <div>
+          <div class="big">WOW<span>TV</span></div>
+          <p>전 세계 무료 라이브 채널, 골라서 바로 보기</p>
+          <button class="cta" id="idleRand"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>아무 채널이나 틀기</button>
+        </div>
+        <div class="scan"></div>
+        <div class="bars"><i style="background:#c0c0c0"></i><i style="background:#ffd60a"></i><i style="background:#26d4e0"></i><i style="background:#27c93f"></i><i style="background:#d946ef"></i><i style="background:#ff2d55"></i><i style="background:#2d6bff"></i></div>
+      </div>
+      <div class="spin" id="spin" hidden><i></i></div>
+      <div class="msg" id="msg" hidden>
+        <div>
+          <h3 id="msgT">재생할 수 없어요</h3>
+          <p id="msgP">이 채널은 지금 꺼져 있거나 지역 제한이 걸려 있을 수 있어요.</p>
+          <div class="row"><button class="cta" id="mNext">다음 채널</button><button class="cta ghost" id="mRetry">다시 시도</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="now" id="now" hidden>
+      <div class="lg" id="nLogo"></div>
+      <div style="flex:1;overflow:hidden"><h2 id="nName"></h2><div class="sub" id="nSub"></div></div>
+      <div class="acts">
+        <button class="ib" id="nFav" aria-label="즐겨찾기에 추가"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></button>
+        <button class="ib" id="nShare" aria-label="링크 복사"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+        <button class="ib opt" id="nCast" aria-label="TV로 보내기" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 16a5 5 0 0 1 5 5M2 12a9 9 0 0 1 9 9M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg></button>
+        <button class="ib opt" id="nPip" aria-label="화면 속 화면" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="pick">
+      <button class="ib country" id="bCountry"><span class="fl" id="cFlag">🌐</span><span id="cName">나라 고르기</span><span class="cnt" id="cCnt"></span></button>
+    </div>
+    <div class="mode chips" id="modeRow" role="group" aria-label="보기 방식">
+      <button class="chip" id="mCountry" aria-pressed="true">나라별</button>
+      <button class="chip" id="mGenre" aria-pressed="false">장르별 (전 세계)</button>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="장르"></div>
+    <div class="head"><h3 id="lTitle">채널</h3><span id="lCount"></span></div>
+    <div class="list" id="list"><div class="empty">불러오는 중…</div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div>
+      <a class="brand" href="#"><span class="mark logo">W</span><b class="logo">WOW<i>TV</i></b></a>
+      <p>와우티비는 인터넷에 공개된 무료 방송 스트림을 모아 보여주는 안내 사이트예요. 영상을 직접 저장하거나 재송출하지 않아요. 일부 채널은 방송사 사정, 지역 제한, 브라우저 보안 정책 때문에 재생되지 않을 수 있어요.</p>
+      <p>채널 데이터: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> 공개 플레이리스트 · 라디오 데이터: <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a> · 재생: hls.js</p>
+    </div>
+    <div>© <span id="yr"></span> WOW TV · 즐겨찾기는 이 기기에만 저장돼요</div>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="나라 고르기">
+  <div class="box">
+    <div class="top"><h3>나라</h3><input id="cq" type="search" placeholder="나라 이름 검색" autocomplete="off" aria-label="나라 검색"><button class="ib" id="cClose" aria-label="닫기">✕</button></div>
+    <div class="grid" id="cGrid"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IPTV='https://iptv-org.github.io';
+const RB=['https://de1.api.radio-browser.info','https://nl1.api.radio-browser.info','https://at1.api.radio-browser.info'];
+const PAGE=120;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('wowtv:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('wowtv:'+k,JSON.stringify(v))}catch{}}};
+const regionKo=(()=>{try{const d=new Intl.DisplayNames(['ko'],{type:'region'});return c=>{try{return d.of(c.toUpperCase())}catch{return null}}}catch{return()=>null}})();
+const flagOf=c=>c&&c.length===2?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):'🌐';
+const CATKO={animation:'애니메이션',auto:'자동차',business:'비즈니스',classic:'클래식',comedy:'코미디',cooking:'요리',culture:'문화',documentary:'다큐',education:'교육',entertainment:'예능',family:'가족',general:'종합',kids:'키즈',legislative:'의회',lifestyle:'라이프',movies:'영화',music:'음악',news:'뉴스',outdoor:'아웃도어',public:'공영',relax:'휴식',religious:'종교',series:'드라마',science:'과학',shop:'쇼핑',sports:'스포츠',travel:'여행',weather:'날씨',undefined:'기타',interactive:'인터랙티브'};
+const catKo=g=>CATKO[(g||'').toLowerCase()]||g||'기타';
+const BAD=/xxx|adult|erotic|porn/i;
+
+const S={mode:'tv',browse:'country',country:null,genre:'news',cat:'all',q:'',items:[],shown:PAGE,cur:null,countries:[],favView:false,hls:null,tried:0};
+let favs=store.get('favs',[]);
+const favKey=it=>it.type+'|'+it.url;
+const isFav=it=>favs.some(f=>favKey(f)===favKey(it));
+
+const cache=new Map();
+async function getText(url){if(cache.has(url))return cache.get(url);const r=await fetch(url);if(!r.ok)throw new Error(r.status);const t=await r.text();cache.set(url,t);return t}
+async function getJSON(url){return JSON.parse(await getText(url))}
+
+function parseM3U(txt,country){
+  const out=[];let meta=null,bad=false;
+  for(const raw of txt.split(/\r?\n/)){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('#EXTINF')){
+      const a=k=>{const m=l.match(new RegExp(k+'="([^"]*)"'));return m?m[1]:''};
+      const ci=l.lastIndexOf('",');const name=(ci>-1?l.slice(ci+2):l.split(',').pop()).trim();
+      meta={id:a('tvg-id'),logo:a('tvg-logo'),group:a('group-title'),name};bad=false;
+    }else if(l.startsWith('#EXTVLCOPT')){if(/referrer|user-agent/i.test(l))bad=true}
+    else if(!l.startsWith('#')&&meta){
+      if(!bad&&!BAD.test(meta.group)&&!BAD.test(meta.name)){
+        const geo=/\[Geo-blocked\]/i.test(meta.name),n247=/\[Not 24\/7\]/i.test(meta.name);
+        const name=meta.name.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+        const q=(name.match(/\((\d{3,4}p)\)/)||[])[1]||'';
+        const cc=country||((meta.id.match(/\.([a-z]{2})(@|$)/i)||[])[1]||'').toLowerCase();
+        out.push({type:'tv',name:name.replace(/\s*\(\d{3,4}p\)\s*/,' ').trim(),q,logo:meta.logo,group:meta.group||'Undefined',geo,n247,url:l,cc,key:(meta.id||name)+'~'+out.length});
+      }
+      meta=null;bad=false;
+    }
+  }
+  return out;
+}
+
+async function loadCountries(){
+  try{const list=await getJSON(IPTV+'/api/countries.json');S.countries=list.map(c=>({code:c.code.toLowerCase(),name:regionKo(c.code)||c.name,en:c.name,flag:c.flag||flagOf(c.code)}))}
+  catch{S.countries=['kr','us','jp','vn','gb','fr','de','cn','tw','th','ph','id','in','ca','au','es','it','br','mx','ru'].map(c=>({code:c,name:regionKo(c)||c.toUpperCase(),en:c,flag:flagOf(c)}))}
+  S.countries.sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+}
+
+async function loadTV(){
+  const url=S.browse==='genre'?`${IPTV}/iptv/categories/${S.genre}.m3u`:`${IPTV}/iptv/countries/${S.country}.m3u`;
+  const items=parseM3U(await getText(url),S.browse==='genre'?null:S.country);
+  items.sort((a,b)=>(a.geo-b.geo)||(b.url.startsWith('https')-a.url.startsWith('https'))||a.name.localeCompare(b.name));
+  return items;
+}
+async function rb(path){
+  let err;for(const h of RB){try{const r=await fetch(h+path);if(r.ok)return r.json()}catch(e){err=e}}throw err||new Error('radio');
+}
+async function loadRadio(){
+  const path=S.browse==='genre'?`/json/stations/bytagexact/${encodeURIComponent(S.genre)}?hidebroken=true&order=clickcount&reverse=true&limit=300`:`/json/stations/bycountrycodeexact/${S.country.toUpperCase()}?hidebroken=true&order=clickcount&reverse=true&limit=400`;
+  const st=await rb(path);
+  return st.filter(s=>(s.url_resolved||s.url||'').startsWith('https')&&!BAD.test(s.tags||'')).map(s=>({type:'radio',name:s.name.trim(),logo:s.favicon||'',group:(s.tags||'').split(',')[0]||'기타',tags:s.tags||'',url:s.url_resolved||s.url,cc:(s.countrycode||'').toLowerCase(),q:s.bitrate?s.bitrate+'kbps':'',key:s.stationuuid}));
+}
+
+const TV_GENRES=['news','general','entertainment','movies','series','sports','music','kids','documentary','animation','education','business','lifestyle','cooking','travel','science','religious','weather','comedy','culture','classic','family','shop'];
+const RADIO_GENRES=['pop','news','rock','jazz','classical','talk','k-pop','dance','electronic','country','hits','sports','chill','lofi','80s','90s'];
+
+async function refresh(){
+  const list=$('list');list.innerHTML='<div class="empty">불러오는 중…</div>';
+  S.cat='all';S.shown=PAGE;
+  try{S.items=S.mode==='tv'?await loadTV():await loadRadio()}catch(e){S.items=[];list.innerHTML='<div class="empty">채널 목록을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>';return}
+  render();
+}
+
+function header(){
+  const c=S.countries.find(x=>x.code===S.country);
+  $('cFlag').textContent=c?c.flag:flagOf(S.country);
+  $('cName').textContent=c?c.name:(S.country||'').toUpperCase();
+  $('bCountry').style.display=S.browse==='country'&&!S.favView?'':'none';
+}
+
+function filtered(){
+  let it=S.favView?favs.filter(f=>f.type===S.mode):S.items;
+  if(S.cat!=='all')it=it.filter(x=>S.mode==='tv'?x.group.split(';').includes(S.cat):x.tags.split(',').includes(S.cat));
+  const q=S.q.trim().toLowerCase();if(q)it=it.filter(x=>x.name.toLowerCase().includes(q)||(x.group||'').toLowerCase().includes(q));
+  return it;
+}
+
+function renderCats(){
+  const box=$('cats');
+  if(S.browse==='genre'&&!S.favView){
+    const gs=S.mode==='tv'?TV_GENRES:RADIO_GENRES;
+    box.innerHTML=gs.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g===S.genre}">${esc(S.mode==='tv'?catKo(g):g)}</button>`).join('');
+    return;
+  }
+  const src=S.favView?favs.filter(f=>f.type===S.mode):S.items,cnt={};
+  for(const x of src)for(const g of (S.mode==='tv'?x.group.split(';'):x.tags.split(',').slice(0,2)))if(g)cnt[g]=(cnt[g]||0)+1;
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,S.mode==='tv'?30:14);
+  box.innerHTML=`<button class="chip" data-c="all" aria-pressed="${S.cat==='all'}">전체 ${src.length}</button>`+top.map(([g,n])=>`<button class="chip" data-c="${esc(g)}" aria-pressed="${S.cat===g}">${esc(S.mode==='tv'?catKo(g):g)} ${n}</button>`).join('');
+}
+
+function itemHTML(x,i){
+  const ini=esc((x.name||'?').replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase());
+  const lg=x.logo?`<img src="${esc(x.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${ini}'))">`:ini;
+  const sub=[x.cc&&(S.browse==='genre'||S.favView)?flagOf(x.cc)+' '+(regionKo(x.cc)||''):'',S.mode==='tv'?x.group.split(';').map(catKo).join(' · '):x.tags.split(',').slice(0,3).join(' · ')].filter(Boolean).join('  ');
+  const tags=(x.geo?'<span class="tag geo">지역제한</span>':'')+(x.n247?'<span class="tag">상시 아님</span>':'')+(x.q?`<span class="tag">${esc(x.q)}</span>`:'');
+  const cur=S.cur&&favKey(S.cur)===favKey(x);
+  return `<div class="ch${cur?' cur':''}" data-i="${i}"><button class="lg" data-play="${i}" aria-label="${esc(x.name)} 재생" style="border:0;cursor:pointer">${lg}</button><button class="nm" data-play="${i}" style="text-align:left">${''}<b>${esc(x.name)}</b><small>${tags}${esc(sub)}</small></button><button class="star${isFav(x)?' on':''}" data-fav="${i}" aria-label="즐겨찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></button></div>`;
+}
+let view=[];
+function render(){
+  header();renderCats();
+  view=filtered();
+  const t=S.favView?'즐겨찾기':S.browse==='genre'?(S.mode==='tv'?catKo(S.genre):S.genre)+' 채널':(S.mode==='tv'?'TV 채널':'라디오 방송');
+  $('lTitle').textContent=t;$('lCount').textContent=view.length+'개';
+  $('cCnt').textContent=S.browse==='country'?S.items.length+'개 '+(S.mode==='tv'?'채널':'방송'):'';
+  if(!view.length){$('list').innerHTML=`<div class="empty">${S.favView?'아직 즐겨찾기가 없어요. 채널 옆 별을 눌러 추가해 보세요.':S.q?'검색 결과가 없어요.':'이 나라는 아직 등록된 '+(S.mode==='tv'?'채널':'방송')+'이 없어요.'}</div>`;return}
+  $('list').innerHTML=view.slice(0,S.shown).map(itemHTML).join('')+(view.length>S.shown?`<button class="more" id="more">더 보기 (${view.length-S.shown}개 남음)</button>`:'');
+}
+
+/* ---------- player ---------- */
+const v=$('v');
+function showMsg(t,p){$('msgT').textContent=t;$('msgP').textContent=p;$('msg').hidden=false;$('spin').hidden=true}
+function stop(){if(S.hls){S.hls.destroy();S.hls=null}v.removeAttribute('src');try{v.load()}catch{}}
+function setNow(x){
+  $('now').hidden=false;$('nName').textContent=x.name;
+  const c=x.cc?flagOf(x.cc)+' '+(regionKo(x.cc)||x.cc.toUpperCase()):'';
+  $('nSub').textContent=[c,x.type==='tv'?x.group.split(';').map(catKo).join(' · '):x.tags.split(',').slice(0,3).join(' · '),x.q].filter(Boolean).join('  ·  ');
+  $('nLogo').innerHTML=x.logo?`<img src="${esc(x.logo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+  $('nFav').classList.toggle('on',isFav(x));
+  document.title=x.name+' · WOW TV';
+  $('nPip').hidden=!(document.pictureInPictureEnabled&&x.type==='tv');
+  $('nCast').hidden=!(window.WebKitPlaybackTargetAvailabilityEvent||('remote' in v));
+}
+function play(x,attempt=0){
+  if(!x)return;
+  S.cur=x;S.tried=attempt;stop();
+  $('idle').hidden=true;$('msg').hidden=true;$('spin').hidden=false;
+  document.querySelector('.radio-art')?.remove();
+  if(x.type==='radio'){const a=document.createElement('div');a.className='radio-art';a.innerHTML=`<div>${x.logo?`<img src="${esc(x.logo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="eq"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i></div></div>`;a.style.pointerEvents='none';$('screen').insertBefore(a,$('spin'))}
+  setNow(x);
+  let url=x.url;
+  if(url.startsWith('http://'))url=attempt===0?'https://'+url.slice(7):url;
+  if(url.startsWith('http://')){showMsg('보안 정책으로 막힌 채널이에요','이 채널은 암호화되지 않은(http) 주소라 브라우저가 재생을 막았어요. 다른 채널을 골라 주세요.');return}
+  const isHls=/\.m3u8?(\?|$)/i.test(url)||x.type==='tv';
+  const native=v.canPlayType('application/vnd.apple.mpegurl');
+  if(isHls&&!native&&window.Hls&&Hls.isSupported()){
+    const h=new Hls({enableWorker:true,lowLatencyMode:true,manifestLoadingMaxRetry:1,levelLoadingMaxRetry:2});S.hls=h;
+    h.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){if(x.url.startsWith('http://')&&attempt===0)return play(x,1);if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&!h._rec){h._rec=1;h.recoverMediaError();return}fail(x)}});
+    h.loadSource(url);h.attachMedia(v);
+  }else{v.src=url}
+  v.play().catch(()=>{});
+  markCur();
+  const hash=`${x.type}/${S.browse==='genre'?'g-'+S.genre:S.country}/${encodeURIComponent(x.key)}`;
+  history.replaceState(null,'','#'+hash);
+  store.set('last',{mode:S.mode,browse:S.browse,country:S.country,genre:S.genre});
+}
+function fail(x){if(S.cur!==x)return;stop();showMsg('재생할 수 없어요',x.geo?'이 채널은 방송사가 다른 나라 접속을 막아 두었어요.':'채널이 지금 꺼져 있거나, 지역 제한 또는 브라우저 보안 정책 때문에 재생되지 않아요.')}
+v.addEventListener('playing',()=>{$('spin').hidden=true;$('msg').hidden=true});
+v.addEventListener('waiting',()=>{if(!$('msg').hidden)return;$('spin').hidden=false});
+v.addEventListener('error',()=>{const x=S.cur;if(!x||S.hls)return;if(x.url.startsWith('http://')&&S.tried===0)return play(x,1);fail(x)});
+function markCur(){document.querySelectorAll('.ch.cur').forEach(e=>e.classList.remove('cur'));const i=view.findIndex(x=>S.cur&&favKey(x)===favKey(S.cur));if(i>-1)document.querySelector(`.ch[data-i="${i}"]`)?.classList.add('cur')}
+function step(d){if(!view.length)return;let i=view.findIndex(x=>S.cur&&favKey(x)===favKey(S.cur));i=(i+d+view.length)%view.length;if(i>=S.shown){S.shown=i+PAGE;render()}play(view[i])}
+
+/* ---------- UI ---------- */
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1600)}
+function toggleFav(x){if(isFav(x))favs=favs.filter(f=>favKey(f)!==favKey(x));else favs.unshift({...x});store.set('favs',favs);toast(isFav(x)?'즐겨찾기에 추가했어요':'즐겨찾기에서 뺐어요');if(S.cur&&favKey(S.cur)===favKey(x))$('nFav').classList.toggle('on',isFav(x))}
+$('list').addEventListener('click',e=>{
+  const p=e.target.closest('[data-play]'),f=e.target.closest('[data-fav]');
+  if(e.target.id==='more'){S.shown+=PAGE;render();return}
+  if(f){const x=view[+f.dataset.fav];toggleFav(x);f.classList.toggle('on',isFav(x));if(S.favView)render();return}
+  if(p){play(view[+p.dataset.play]);if(matchMedia('(max-width:900px)').matches)window.scrollTo({top:0,behavior:'smooth'})}
+});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.g){S.genre=b.dataset.g;refresh();}else{S.cat=b.dataset.c;S.shown=PAGE;render()}});
+function setMode(m){S.mode=m;$('tTv').setAttribute('aria-pressed',m==='tv');$('tRadio').setAttribute('aria-pressed',m==='radio');if(S.browse==='genre')S.genre=m==='tv'?'news':'pop';S.favView=false;$('bFav').classList.remove('on');refresh()}
+$('tTv').onclick=()=>setMode('tv');$('tRadio').onclick=()=>setMode('radio');
+function setBrowse(b){S.browse=b;S.favView=false;$('bFav').classList.remove('on');$('mCountry').setAttribute('aria-pressed',b==='country');$('mGenre').setAttribute('aria-pressed',b==='genre');refresh()}
+$('mCountry').onclick=()=>setBrowse('country');$('mGenre').onclick=()=>setBrowse('genre');
+$('bFav').onclick=()=>{S.favView=!S.favView;$('bFav').classList.toggle('on',S.favView);S.cat='all';S.shown=PAGE;render()};
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;S.shown=PAGE;render()},150)});
+async function randomCh(){
+  let pool=view.filter(x=>!x.geo);
+  if(!pool.length){S.browse='country';S.country=S.country||'kr';await refresh();pool=view.filter(x=>!x.geo)}
+  if(pool.length)play(pool[Math.floor(Math.random()*pool.length)]);
+}
+$('bRand').onclick=randomCh;$('idleRand').onclick=randomCh;
+$('mNext').onclick=()=>step(1);$('mRetry').onclick=()=>play(S.cur,0);
+$('nFav').onclick=()=>S.cur&&toggleFav(S.cur);
+$('nShare').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('링크를 복사했어요')}catch{toast('주소창의 링크를 복사해 주세요')}};
+$('nPip').onclick=async()=>{try{document.pictureInPictureElement?await document.exitPictureInPicture():await v.requestPictureInPicture()}catch{toast('이 브라우저는 화면 속 화면을 지원하지 않아요')}};
+$('nCast').onclick=async()=>{try{if(v.webkitShowPlaybackTargetPicker)v.webkitShowPlaybackTargetPicker();else await v.remote.prompt()}catch{toast('이 채널은 TV로 보낼 수 없어요')}};
+$('home').onclick=e=>{e.preventDefault();stop();S.cur=null;$('idle').hidden=false;$('msg').hidden=true;$('spin').hidden=true;$('now').hidden=true;document.querySelector('.radio-art')?.remove();history.replaceState(null,'',location.pathname);document.title='WOW TV 와우티비';markCur()};
+
+/* country sheet */
+function renderGrid(){const q=$('cq').value.trim().toLowerCase();$('cGrid').innerHTML=S.countries.filter(c=>!q||c.name.toLowerCase().includes(q)||c.en.toLowerCase().includes(q)||c.code===q).map(c=>`<button class="cty" data-c="${esc(c.code)}" aria-pressed="${c.code===S.country}"><span class="fl">${esc(c.flag)}</span><span>${esc(c.name)}</span></button>`).join('')}
+const sheet=$('sheet');
+$('bCountry').onclick=()=>{sheet.classList.add('open');$('cq').value='';renderGrid();if(matchMedia('(min-width:760px)').matches)$('cq').focus()};
+$('cClose').onclick=()=>sheet.classList.remove('open');
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open');const b=e.target.closest('.cty');if(b){S.country=b.dataset.c;S.browse='country';$('mCountry').setAttribute('aria-pressed',true);$('mGenre').setAttribute('aria-pressed',false);sheet.classList.remove('open');store.set('country',S.country);refresh()}});
+$('cq').addEventListener('input',renderGrid);
+addEventListener('keydown',e=>{if(e.key==='Escape')sheet.classList.remove('open');if(/input/i.test(document.activeElement?.tagName))return;if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();step(1)}if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();step(-1)}if(e.key==='f'&&S.cur){(v.requestFullscreen||v.webkitEnterFullscreen)?.call(v)}});
+const ro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px'));ro.observe($('hdr'));
+$('yr').textContent=new Date().getFullYear();
+
+/* boot */
+(async()=>{
+  await loadCountries();
+  const reg=(navigator.language||'').split('-')[1];
+  S.country=store.get('country',null)||(reg&&S.countries.some(c=>c.code===reg.toLowerCase())?reg.toLowerCase():'kr');
+  const m=location.hash.slice(1).split('/');
+  let want=null;
+  if(m[0]==='tv'||m[0]==='radio'){S.mode=m[0];$('tTv').setAttribute('aria-pressed',S.mode==='tv');$('tRadio').setAttribute('aria-pressed',S.mode==='radio');if(m[1]?.startsWith('g-')){S.browse='genre';S.genre=m[1].slice(2);$('mCountry').setAttribute('aria-pressed',false);$('mGenre').setAttribute('aria-pressed',true)}else if(m[1])S.country=m[1];want=m[2]?decodeURIComponent(m[2]):null}
+  await refresh();
+  if(want){const x=S.items.find(i=>i.key===want)||S.items.find(i=>i.key.split('~')[0]===want.split('~')[0]);if(x)play(x)}
+})();
+}
+</script>
+</body>
+</html>
