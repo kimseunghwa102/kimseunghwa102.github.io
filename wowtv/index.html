@@ -371,7 +371,9 @@ function play(x,attempt=0){
     h.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){if(x.url.startsWith('http://')&&attempt===0)return play(x,1);if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&!h._rec){h._rec=1;h.recoverMediaError();return}fail(x)}});
     h.loadSource(url);h.attachMedia(v);
   }else{v.src=url}
-  v.play().catch(()=>{});
+  v.muted=false;
+  v.play().catch(e=>{if(e&&e.name==='NotAllowedError'){v.muted=true;v.play().then(()=>toast('소리를 켜려면 볼륨 버튼을 눌러 주세요')).catch(()=>{$('spin').hidden=true})}});
+  clearTimeout(S.to);S.to=setTimeout(()=>{if(S.cur===x&&v.readyState<2&&$('msg').hidden)fail(x)},20000);
   markCur();
   const hash=`${x.type}/${S.browse==='genre'?'g-'+S.genre:S.country}/${encodeURIComponent(x.key)}`;
   history.replaceState(null,'','#'+hash);
