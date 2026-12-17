@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WOW TV 와우티비</title>
-<meta name="description" content="WOW TV(와우티비) — 전 세계 무료 라이브 TV 채널과 라디오를 나라별·장르별로 골라 바로 보는 사이트.">
+<meta name="description" content="WOW TV(와우티비) — 지구본에서 나라를 골라 전 세계 무료 라이브 TV, 라디오, 라이브 웹캠을 바로 보는 사이트.">
 <meta name="theme-color" content="#0c0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0c0d12;--p1:#14161e;--p2:#1c1f2a;--line:#2a2e3c;--ink:#f3f4f8;--mute:#9aa0b4;--red:#ff2d55;--yel:#ffd60a;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
@@ -27,8 +28,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(12,13,18,.92);backdrop-f
 .brand .mark{width:38px;height:28px;border-radius:7px;background:var(--red);display:grid;place-items:center;font-size:15px;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
 .brand b{font-size:24px;line-height:1}
 .brand b i{font-style:normal;color:var(--yel)}
-.tabs{display:flex;gap:4px;background:var(--p1);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
-.tabs button{padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mute);min-height:34px}
+.tabs{display:flex;gap:2px;background:var(--p1);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.tabs button{padding:6px 13px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mute);min-height:34px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .search{flex:1;position:relative}
 .search input{width:100%;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--p1);padding:0 14px 0 38px;font-size:16px;outline:none}
@@ -37,44 +38,61 @@ header{position:sticky;top:0;z-index:20;background:rgba(12,13,18,.92);backdrop-f
 .ib{height:40px;min-width:40px;padding:0 12px;border-radius:999px;background:var(--p1);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;flex:none}
 .ib:hover{border-color:var(--mute)}
 .ib.on{color:var(--yel);border-color:var(--yel)}
-@media(max-width:760px){.bar{flex-wrap:wrap}.search{order:5;flex-basis:100%}.brand b{font-size:21px}.ib .t{display:none}}
+@media(max-width:760px){.bar{flex-wrap:wrap;gap:8px 10px}.search{order:5;flex-basis:100%}.brand b{font-size:21px}.ib .t{display:none}.tabs button{padding:6px 11px}}
 
 main{max-width:1320px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:0 0 16px;gap:0}}
 
-.stage{position:sticky;top:76px}
-@media(max-width:900px){.stage{position:sticky;top:calc(var(--hh,108px));z-index:10;background:var(--bg)}}
+.stage{position:sticky;top:calc(var(--hh,64px) + 12px)}
+@media(max-width:900px){.stage{position:relative;top:0;z-index:10;background:var(--bg)}body.playing .stage{position:sticky;top:var(--hh,108px)}}
 .screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-@media(max-width:900px){.screen{border-radius:0;border-left:0;border-right:0}}
+@media(max-width:900px){.screen{border-radius:0;border-left:0;border-right:0}body:not(.playing) .screen{aspect-ratio:auto;height:min(118vw,64vh)}}
 video{width:100%;height:100%;display:block;background:#000}
-.idle,.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
-.idle{background:radial-gradient(120% 90% at 30% 20%,#3a0d1c 0,#0c0d12 60%),#0c0d12;overflow:hidden}
-.idle .big{font-family:"Black Han Sans",sans-serif;font-size:clamp(54px,12vw,120px);line-height:.95;color:var(--ink)}
-.idle .big span{color:var(--red)}
-.idle p{margin:10px 0 16px;color:var(--mute);font-size:15px}
-.idle .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px);pointer-events:none}
-.idle .bars{position:absolute;left:0;right:0;bottom:0;height:12px;display:flex}
-.idle .bars i{flex:1}
-.cta{background:var(--red);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
-.cta.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.msg{background:rgba(0,0,0,.82);z-index:3}
+.yt{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#000}
+.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(0,0,0,.84);z-index:6}
 .msg h3{margin:0 0 6px;font-size:18px}
 .msg p{margin:0 0 14px;color:var(--mute);font-size:14px;max-width:420px}
 .msg .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.spin{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}
+.cta{background:var(--red);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.cta.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.spin{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
 .spin i{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:var(--yel);animation:r .8s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
-.radio-art{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(100% 100% at 50% 0,#2a2205 0,#0c0d12 70%);z-index:1}
-.radio-art img{width:120px;height:120px;object-fit:contain;border-radius:20px;background:#fff1;padding:10px}
-.radio-art .eq{display:flex;gap:5px;align-items:end;height:40px;margin-top:16px;justify-content:center}
+.radio-art{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(100% 100% at 50% 0,#2a2205 0,#0c0d12 70%);z-index:1;pointer-events:none}
+.radio-art b{display:block;font-size:20px;margin-bottom:6px;padding:0 20px}
+.radio-art .eq{display:flex;gap:5px;align-items:end;height:40px;margin-top:10px;justify-content:center}
 .radio-art .eq i{width:6px;background:var(--yel);border-radius:3px;animation:eq 1s ease-in-out infinite}
 @keyframes eq{0%,100%{height:8px}50%{height:40px}}
-@media(prefers-reduced-motion:reduce){.spin i,.radio-art .eq i{animation:none}}
+
+/* globe */
+.globe{position:absolute;inset:0;z-index:5;background:radial-gradient(90% 80% at 50% 45%,#1a1030 0,#0b0c14 62%,#07080d 100%);overflow:hidden;user-select:none;-webkit-user-select:none}
+.globe svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.globe svg:active{cursor:grabbing}
+.globe .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 82% 22%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 80%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 22% 72%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 92% 62%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 40% 8%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 6% 46%,#fff5 50%,transparent 51%);pointer-events:none}
+.globe .c{stroke:#0b0c14;stroke-width:.5;transition:fill .3s}
+.globe .c.has{cursor:pointer}
+.globe .c.has:hover,.globe .c.hov{stroke:#fff;stroke-width:1.2}
+.globe .c.sel{stroke:var(--yel);stroke-width:2}
+.globe .ttl{position:absolute;left:16px;top:14px;pointer-events:none}
+.globe .ttl b{display:block;font-family:"Black Han Sans",sans-serif;font-size:clamp(22px,4vw,30px);line-height:1.1}
+.globe .ttl b span{color:var(--red)}
+.globe .ttl small{color:var(--mute);font-size:13px}
+.globe .tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.globe .tools .ib{background:rgba(20,22,30,.8)}
+.globe .pill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(20,22,30,.9);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;max-width:calc(100% - 24px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.globe .pill .fl{font-size:22px}
+.globe .pill .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.globe .pill .n{color:var(--mute);font-size:13px;white-space:nowrap}
+.globe .pill .cta{padding:8px 14px;min-height:38px;font-size:14px;white-space:nowrap}
+.globe .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px;transform:translate(-50%,-130%);white-space:nowrap}
+.globe .legend{position:absolute;left:16px;bottom:70px;font-size:11px;color:var(--mute);display:flex;align-items:center;gap:6px;pointer-events:none}
+.globe .legend i{display:block;width:80px;height:6px;border-radius:3px;background:linear-gradient(90deg,#4d1426,#c81e47,#ff2d55,#ff8a3d,#ffd60a)}
+.globe .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+@media(max-width:520px){.globe .legend{display:none}}
 
 .now{display:flex;align-items:center;gap:12px;padding:14px 2px 0}
 @media(max-width:900px){.now{padding:10px 16px}}
-.now .lg{width:52px;height:52px;border-radius:12px;background:var(--p2);display:grid;place-items:center;flex:none;overflow:hidden}
-.now .lg img{width:100%;height:100%;object-fit:contain;padding:6px}
+.now .lg{width:52px;height:52px;border-radius:12px;background:var(--p2);display:grid;place-items:center;flex:none;font-weight:700;color:var(--mute)}
 .now h2{margin:0;font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .now .sub{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .now .acts{margin-left:auto;display:flex;gap:6px;flex:none}
@@ -82,31 +100,31 @@ video{width:100%;height:100%;display:block;background:#000}
 @media(max-width:520px){.now .acts .ib.opt{display:none}}
 
 .side{display:flex;flex-direction:column;gap:12px}
-@media(max-width:900px){.side{padding:8px 16px 0}}
+@media(max-width:900px){.side{padding:12px 16px 0}}
 .pick{display:flex;gap:8px;align-items:center}
 .pick .country{flex:1;justify-content:flex-start;height:48px;border-radius:12px;font-size:16px;font-weight:700;padding:0 14px}
 .pick .country .fl{font-size:22px}
 .pick .country .cnt{margin-left:auto;color:var(--mute);font-weight:400;font-size:13px}
-.mode{display:flex;gap:6px}
+.pick .ib.globeb{height:48px;width:48px;border-radius:12px;font-size:20px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:7px 13px;border-radius:999px;background:var(--p1);border:1px solid var(--line);font-size:14px;color:var(--mute);min-height:36px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#111;font-weight:700}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .head h3{margin:0;font-size:15px}
-.head span{color:var(--mute);font-size:13px}
-.list{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-height:calc(100vh - 290px);overflow-y:auto;padding-right:4px;overscroll-behavior:contain}
+.head span{color:var(--mute);font-size:13px;text-align:right}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-height:calc(100vh - 300px);overflow-y:auto;padding-right:4px;overscroll-behavior:contain}
 @media(max-width:900px){.list{max-height:none;overflow:visible;padding:0}}
-.ch{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--p1);border:1px solid transparent;text-align:left;width:100%;min-height:60px}
+.ch{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--p1);border:1px solid transparent;width:100%;min-height:60px}
 .ch:hover{border-color:var(--line)}
 .ch.cur{border-color:var(--red);background:#2a1019}
-.ch .lg{width:44px;height:44px;border-radius:10px;background:#fff1;display:grid;place-items:center;flex:none;overflow:hidden;font-weight:700;color:var(--mute);font-size:15px}
-.ch .lg img{width:100%;height:100%;object-fit:contain;padding:4px}
-.ch .nm{flex:1;overflow:hidden}
+.ch .lg{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;flex:none;font-weight:700;color:#fff;font-size:15px;border:0}
+.ch .nm{flex:1;overflow:hidden;text-align:left}
 .ch .nm b{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch .nm small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:5px;background:var(--p2);color:var(--mute);margin-right:4px}
 .tag.geo{color:#ffb4c2;background:#3b1520}
+.tag.yt{color:#ffd0d0;background:#3a1212}
 .star{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--mute)}
 .star.on{color:var(--yel)}
 .empty{padding:28px 12px;text-align:center;color:var(--mute);background:var(--p1);border-radius:12px}
@@ -120,32 +138,35 @@ video{width:100%;height:100%;display:block;background:#000}
 .sheet .top{display:flex;gap:8px;align-items:center;padding:14px}
 .sheet .top h3{margin:0;font-size:18px;flex:none}
 .sheet .top input{flex:1;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;outline:none}
-.grid{overflow-y:auto;padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.grid{overflow-y:auto;padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
 .cty{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;background:var(--p2);text-align:left;min-height:48px}
 .cty[aria-pressed=true]{outline:2px solid var(--yel)}
+.cty.zero{opacity:.45}
 .cty .fl{font-size:22px;flex:none}
 .cty span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cty em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mute);flex:none}
 
-.toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 footer{border-top:1px solid var(--line);margin-top:24px}
 footer .in{max-width:1320px;margin:0 auto;padding:22px 16px 30px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer .in div{max-width:720px}
 footer .brand b{font-size:20px}
+@media(prefers-reduced-motion:reduce){.spin i,.radio-art .eq i{animation:none}}
 </style>
 </head>
 <body>
 <header id="hdr">
   <div class="bar">
     <a class="brand" href="#" id="home"><span class="mark logo">W</span><b class="logo">WOW<i>TV</i></b></a>
-    <div class="tabs" role="group" aria-label="모드">
-      <button id="tTv" aria-pressed="true">TV</button>
-      <button id="tRadio" aria-pressed="false">라디오</button>
+    <div class="tabs" role="group" aria-label="종류">
+      <button data-k="tv" aria-pressed="true">TV</button>
+      <button data-k="radio" aria-pressed="false">라디오</button>
+      <button data-k="cam" aria-pressed="false">웹캠</button>
     </div>
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="채널 검색" autocomplete="off" aria-label="채널 검색"></label>
     <button class="ib" id="bFav" aria-label="즐겨찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg><span class="t">즐겨찾기</span></button>
-    <button class="ib" id="bRand" aria-label="랜덤 채널"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7h3c4 0 6 10 10 10h5M3 17h3c1.6 0 2.8-1.6 3.9-3.6M14 9.6C15.1 8 16.3 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span class="t">랜덤</span></button>
   </div>
 </header>
 
@@ -153,22 +174,26 @@ footer .brand b{font-size:20px}
   <section class="stage" id="stage">
     <div class="screen" id="screen">
       <video id="v" playsinline controls x-webkit-airplay="allow" preload="none"></video>
-      <div class="idle" id="idle">
-        <div>
-          <div class="big">WOW<span>TV</span></div>
-          <p>전 세계 무료 라이브 채널, 골라서 바로 보기</p>
-          <button class="cta" id="idleRand"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>아무 채널이나 틀기</button>
-        </div>
-        <div class="scan"></div>
-        <div class="bars"><i style="background:#c0c0c0"></i><i style="background:#ffd60a"></i><i style="background:#26d4e0"></i><i style="background:#27c93f"></i><i style="background:#d946ef"></i><i style="background:#ff2d55"></i><i style="background:#2d6bff"></i></div>
-      </div>
       <div class="spin" id="spin" hidden><i></i></div>
       <div class="msg" id="msg" hidden>
         <div>
           <h3 id="msgT">재생할 수 없어요</h3>
-          <p id="msgP">이 채널은 지금 꺼져 있거나 지역 제한이 걸려 있을 수 있어요.</p>
+          <p id="msgP"></p>
           <div class="row"><button class="cta" id="mNext">다음 채널</button><button class="cta ghost" id="mRetry">다시 시도</button></div>
         </div>
+      </div>
+      <div class="globe" id="globe">
+        <div class="stars"></div>
+        <div class="load" id="gLoad">지구본 불러오는 중…</div>
+        <div class="ttl"><b>WOW<span>TV</span></b><small>지구본을 돌려서 나라를 눌러 보세요</small></div>
+        <div class="tools">
+          <button class="ib" id="gIn" aria-label="확대">＋</button>
+          <button class="ib" id="gOut" aria-label="축소">－</button>
+          <button class="ib" id="gList" aria-label="나라 목록">☰</button>
+        </div>
+        <div class="legend"><span>채널 적음</span><i></i><span>많음</span></div>
+        <div class="pill" id="gPill" hidden><span class="fl" id="gFl"></span><span class="nm" id="gNm"></span><span class="n" id="gN"></span><button class="cta" id="gGo">채널 보기</button></div>
+        <div class="tip" id="gTip" hidden></div>
       </div>
     </div>
     <div class="now" id="now" hidden>
@@ -183,11 +208,12 @@ footer .brand b{font-size:20px}
     </div>
   </section>
 
-  <section class="side">
+  <section class="side" id="side">
     <div class="pick">
       <button class="ib country" id="bCountry"><span class="fl" id="cFlag">🌐</span><span id="cName">나라 고르기</span><span class="cnt" id="cCnt"></span></button>
+      <button class="ib globeb" id="bGlobe" aria-label="지구본에서 나라 고르기">🌍</button>
     </div>
-    <div class="mode chips" id="modeRow" role="group" aria-label="보기 방식">
+    <div class="chips" role="group" aria-label="보기 방식">
       <button class="chip" id="mCountry" aria-pressed="true">나라별</button>
       <button class="chip" id="mGenre" aria-pressed="false">장르별 (전 세계)</button>
     </div>
@@ -201,8 +227,9 @@ footer .brand b{font-size:20px}
   <div class="in">
     <div>
       <a class="brand" href="#"><span class="mark logo">W</span><b class="logo">WOW<i>TV</i></b></a>
-      <p>와우티비는 인터넷에 공개된 무료 방송 스트림을 모아 보여주는 안내 사이트예요. 영상을 직접 저장하거나 재송출하지 않아요. 일부 채널은 방송사 사정, 지역 제한, 브라우저 보안 정책 때문에 재생되지 않을 수 있어요.</p>
-      <p>채널 데이터: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> 공개 플레이리스트 · 라디오 데이터: <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a> · 재생: hls.js</p>
+      <p>와우티비는 인터넷에 공개된 무료 방송을 모아 보여주는 안내 사이트예요. 영상을 직접 저장하거나 재송출하지 않아요. 재생이 안 되는 채널은 매일 자동으로 점검해서 목록에서 빼고, 이 기기에서 재생에 실패한 채널도 사흘 동안 숨겨요.</p>
+      <p>채널 데이터: <a href="https://github.com/famelack/famelack-data" target="_blank" rel="noopener">famelack-data</a> (MIT 라이선스, © Famelack, <a href="data/LICENSE-famelack-data.txt" target="_blank">라이선스 전문</a>) · 원 출처: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> · 지도: Natural Earth / world-atlas · 재생: hls.js</p>
+      <p id="upd"></p>
     </div>
     <div>© <span id="yr"></span> WOW TV · 즐겨찾기는 이 기기에만 저장돼요</div>
   </div>
@@ -221,221 +248,342 @@ footer .brand b{font-size:20px}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const IPTV='https://iptv-org.github.io';
-const RB=['https://de1.api.radio-browser.info','https://nl1.api.radio-browser.info','https://at1.api.radio-browser.info'];
-const PAGE=120;
+const DATA='./data/';
+const LIB={d3:'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js',topo:'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js',world:'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json'};
+const N2A={"533":"aw","4":"af","24":"ao","660":"ai","248":"ax","8":"al","20":"ad","784":"ae","32":"ar","51":"am","16":"as","10":"aq","260":"tf","28":"ag","36":"au","40":"at","31":"az","108":"bi","56":"be","204":"bj","535":"bq","854":"bf","50":"bd","100":"bg","48":"bh","44":"bs","70":"ba","652":"bl","112":"by","84":"bz","60":"bm","68":"bo","76":"br","52":"bb","96":"bn","64":"bt","74":"bv","72":"bw","140":"cf","124":"ca","166":"cc","756":"ch","152":"cl","156":"cn","384":"ci","120":"cm","180":"cd","178":"cg","184":"ck","170":"co","174":"km","132":"cv","188":"cr","192":"cu","531":"cw","162":"cx","136":"ky","196":"cy","203":"cz","276":"de","262":"dj","212":"dm","208":"dk","214":"do","12":"dz","218":"ec","818":"eg","232":"er","732":"eh","724":"es","233":"ee","231":"et","246":"fi","242":"fj","238":"fk","250":"fr","234":"fo","583":"fm","266":"ga","826":"gb","268":"ge","831":"gg","288":"gh","292":"gi","324":"gn","312":"gp","270":"gm","624":"gw","226":"gq","300":"gr","308":"gd","304":"gl","320":"gt","254":"gf","316":"gu","328":"gy","344":"hk","334":"hm","340":"hn","191":"hr","332":"ht","348":"hu","360":"id","833":"im","356":"in","86":"io","372":"ie","364":"ir","368":"iq","352":"is","376":"il","380":"it","388":"jm","832":"je","400":"jo","392":"jp","398":"kz","404":"ke","417":"kg","116":"kh","296":"ki","659":"kn","410":"kr","414":"kw","418":"la","422":"lb","430":"lr","434":"ly","662":"lc","438":"li","144":"lk","426":"ls","440":"lt","442":"lu","428":"lv","446":"mo","663":"mf","504":"ma","492":"mc","498":"md","450":"mg","462":"mv","484":"mx","584":"mh","807":"mk","466":"ml","470":"mt","104":"mm","499":"me","496":"mn","580":"mp","508":"mz","478":"mr","500":"ms","474":"mq","480":"mu","454":"mw","458":"my","175":"yt","516":"na","540":"nc","562":"ne","574":"nf","566":"ng","558":"ni","570":"nu","528":"nl","578":"no","524":"np","520":"nr","554":"nz","512":"om","586":"pk","591":"pa","612":"pn","604":"pe","608":"ph","585":"pw","598":"pg","616":"pl","630":"pr","408":"kp","620":"pt","600":"py","275":"ps","258":"pf","634":"qa","638":"re","642":"ro","643":"ru","646":"rw","682":"sa","729":"sd","686":"sn","702":"sg","239":"gs","654":"sh","744":"sj","90":"sb","694":"sl","222":"sv","674":"sm","706":"so","666":"pm","688":"rs","728":"ss","678":"st","740":"sr","703":"sk","705":"si","752":"se","748":"sz","534":"sx","690":"sc","760":"sy","796":"tc","148":"td","768":"tg","764":"th","762":"tj","772":"tk","795":"tm","626":"tl","776":"to","780":"tt","788":"tn","792":"tr","798":"tv","158":"tw","834":"tz","800":"ug","804":"ua","581":"um","858":"uy","840":"us","860":"uz","336":"va","670":"vc","862":"ve","92":"vg","850":"vi","704":"vn","548":"vu","876":"wf","882":"ws","887":"ye","710":"za","894":"zm","716":"zw"};
+const PAGE=120,DEAD_MS=3*864e5;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('wowtv:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('wowtv:'+k,JSON.stringify(v))}catch{}}};
-const regionKo=(()=>{try{const d=new Intl.DisplayNames(['ko'],{type:'region'});return c=>{try{return d.of(c.toUpperCase())}catch{return null}}}catch{return()=>null}})();
-const flagOf=c=>c&&c.length===2?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):'🌐';
-const CATKO={animation:'애니메이션',auto:'자동차',business:'비즈니스',classic:'클래식',comedy:'코미디',cooking:'요리',culture:'문화',documentary:'다큐',education:'교육',entertainment:'예능',family:'가족',general:'종합',kids:'키즈',legislative:'의회',lifestyle:'라이프',movies:'영화',music:'음악',news:'뉴스',outdoor:'아웃도어',public:'공영',relax:'휴식',religious:'종교',series:'드라마',science:'과학',shop:'쇼핑',sports:'스포츠',travel:'여행',weather:'날씨',undefined:'기타',interactive:'인터랙티브'};
-const catKo=g=>CATKO[(g||'').toLowerCase()]||g||'기타';
-const BAD=/xxx|adult|erotic|porn/i;
+const regionKo=(()=>{try{const d=new Intl.DisplayNames(['ko'],{type:'region'});return c=>{try{const n=d.of(c.toUpperCase());return n&&n!==c.toUpperCase()?n:null}catch{return null}}}catch{return()=>null}})();
+const flagOf=c=>c&&/^[a-z]{2}$/i.test(c)?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):'🌐';
+const KO={animation:'애니메이션',auto:'자동차',business:'비즈니스',classic:'클래식',comedy:'코미디',cooking:'요리',culture:'문화',documentary:'다큐',education:'교육',entertainment:'예능',family:'가족',general:'종합',kids:'키즈',legislative:'의회',lifestyle:'라이프',movies:'영화',music:'음악',news:'뉴스','top-news':'주요 뉴스',outdoor:'아웃도어',public:'공영',relax:'휴식',religious:'종교',series:'드라마',science:'과학',shop:'쇼핑',show:'쇼',sports:'스포츠',travel:'여행',weather:'날씨',interactive:'인터랙티브',
+'70s':'70년대','80s':'80년대','90s':'90년대',blues:'블루스',chill:'칠아웃',christmas:'크리스마스',classical:'클래식',country:'컨트리','easy-listening':'이지리스닝',electronic:'일렉트로닉',folk:'포크','hip-hop':'힙합',hits:'히트곡',indie:'인디',jazz:'재즈',latin:'라틴',metal:'메탈',oldies:'올디스',politics:'정치',pop:'팝',reggae:'레게',rock:'록',schlager:'슐라거',soul:'소울',talk:'토크',
+airport:'공항',animals:'동물',ski:'스키',train:'기차',harbor:'항구',landmark:'명소',traffic:'도로',river:'강',volcano:'화산',beach:'해변',mountain:'산',park:'공원',construction:'공사현장',underwater:'수중',lake:'호수',city:'도시',space:'우주',nature:'자연'};
+const ko=g=>KO[g]||g;
+const KIND={tv:{list:'TV 채널',unit:'채널',def:'news'},radio:{list:'라디오 방송',unit:'방송',def:'pop'},cam:{list:'라이브 웹캠',unit:'웹캠',def:'city'}};
+const NATIVE=!!document.createElement('video').canPlayType('application/vnd.apple.mpegurl');
+const HLSJS=!!(window.Hls&&Hls.isSupported());
 
-const S={mode:'tv',browse:'country',country:null,genre:'news',cat:'all',q:'',items:[],shown:PAGE,cur:null,countries:[],favView:false,hls:null,tried:0};
-let favs=store.get('favs',[]);
-const favKey=it=>it.type+'|'+it.url;
-const isFav=it=>favs.some(f=>favKey(f)===favKey(it));
+const S={kind:'tv',browse:'country',country:null,genre:'news',cat:'all',q:'',items:[],shown:PAGE,cur:null,fav:false,hls:null,hidden:0};
+let META=null,HOME='kr';
+let favs=store.get('favs2',[]);
+let dead=store.get('dead',{});
+const keyOf=x=>x.kind+':'+x.i;
+const isFav=x=>favs.some(f=>keyOf(f)===keyOf(x));
+const nameOf=cc=>regionKo(cc)||META?.countries?.[cc]?.[0]||cc.toUpperCase();
 
 const cache=new Map();
-async function getText(url){if(cache.has(url))return cache.get(url);const r=await fetch(url);if(!r.ok)throw new Error(r.status);const t=await r.text();cache.set(url,t);return t}
-async function getJSON(url){return JSON.parse(await getText(url))}
+async function getJSON(url){if(cache.has(url))return cache.get(url);const p=fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});cache.set(url,p);try{return await p}catch(e){cache.delete(url);throw e}}
+const scripts={};
+function loadScript(src){return scripts[src]||(scripts[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)}))}
 
-function parseM3U(txt,country){
-  const out=[];let meta=null,bad=false;
-  for(const raw of txt.split(/\r?\n/)){
-    const l=raw.trim();if(!l)continue;
-    if(l.startsWith('#EXTINF')){
-      const a=k=>{const m=l.match(new RegExp(k+'="([^"]*)"'));return m?m[1]:''};
-      const ci=l.lastIndexOf('",');const name=(ci>-1?l.slice(ci+2):l.split(',').pop()).trim();
-      meta={id:a('tvg-id'),logo:a('tvg-logo'),group:a('group-title'),name};bad=false;
-    }else if(l.startsWith('#EXTVLCOPT')){if(/referrer|user-agent/i.test(l))bad=true}
-    else if(!l.startsWith('#')&&meta){
-      if(!bad&&!BAD.test(meta.group)&&!BAD.test(meta.name)){
-        const geo=/\[Geo-blocked\]/i.test(meta.name),n247=/\[Not 24\/7\]/i.test(meta.name);
-        const name=meta.name.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
-        const q=(name.match(/\((\d{3,4}p)\)/)||[])[1]||'';
-        const cc=country||((meta.id.match(/\.([a-z]{2})(@|$)/i)||[])[1]||'').toLowerCase();
-        out.push({type:'tv',name:name.replace(/\s*\(\d{3,4}p\)\s*/,' ').trim(),q,logo:meta.logo,group:meta.group||'Undefined',geo,n247,url:l,cc,key:(meta.id||name)+'~'+out.length});
-      }
-      meta=null;bad=false;
-    }
-  }
-  return out;
+function detectHome(){
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
+  const alias={'Asia/Saigon':'Asia/Ho_Chi_Minh','Asia/Calcutta':'Asia/Kolkata'};tz=alias[tz]||tz;
+  for(const [cc,[,z]] of Object.entries(META.countries))if(z&&z===tz)return cc;
+  const reg=(navigator.language||'').split('-')[1];
+  return reg&&META.countries[reg.toLowerCase()]?reg.toLowerCase():'kr';
 }
+const countOf=(kind,cc)=>META.count[kind]?.[cc]||0;
 
-async function loadCountries(){
-  try{const list=await getJSON(IPTV+'/api/countries.json');S.countries=list.map(c=>({code:c.code.toLowerCase(),name:regionKo(c.code)||c.name,en:c.name,flag:c.flag||flagOf(c.code)}))}
-  catch{S.countries=['kr','us','jp','vn','gb','fr','de','cn','tw','th','ph','id','in','ca','au','es','it','br','mx','ru'].map(c=>({code:c,name:regionKo(c)||c.toUpperCase(),en:c,flag:flagOf(c)}))}
-  S.countries.sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+/* ---------- data ---------- */
+function usable(x){
+  const d=dead[keyOf(x)];if(d&&Date.now()-d<DEAD_MS)return false;
+  if(!x.y&&x.x&&!NATIVE)return false;            // stream works only with Safari/iPhone native player
+  if(!x.y&&x.s&&!NATIVE&&!HLSJS&&S.kind==='tv')return false;
+  if(x.g&&x.cc!==HOME)return false;              // blocked outside its own country
+  return true;
 }
-
-async function loadTV(){
-  const url=S.browse==='genre'?`${IPTV}/iptv/categories/${S.genre}.m3u`:`${IPTV}/iptv/countries/${S.country}.m3u`;
-  const items=parseM3U(await getText(url),S.browse==='genre'?null:S.country);
-  items.sort((a,b)=>(a.geo-b.geo)||(b.url.startsWith('https')-a.url.startsWith('https'))||a.name.localeCompare(b.name));
-  return items;
+async function load(){
+  const k=S.kind;
+  const url=S.browse==='genre'?`${DATA}${k}-genre/${S.genre}.json`:`${DATA}${k}/${S.country}.json`;
+  if(S.browse==='country'&&!countOf(k,S.country))return [];
+  const raw=await getJSON(url);
+  return raw.map(o=>({...o,kind:k,cc:o.k||S.country}));
 }
-async function rb(path){
-  let err;for(const h of RB){try{const r=await fetch(h+path);if(r.ok)return r.json()}catch(e){err=e}}throw err||new Error('radio');
-}
-async function loadRadio(){
-  const path=S.browse==='genre'?`/json/stations/bytagexact/${encodeURIComponent(S.genre)}?hidebroken=true&order=clickcount&reverse=true&limit=300`:`/json/stations/bycountrycodeexact/${S.country.toUpperCase()}?hidebroken=true&order=clickcount&reverse=true&limit=400`;
-  const st=await rb(path);
-  return st.filter(s=>(s.url_resolved||s.url||'').startsWith('https')&&!BAD.test(s.tags||'')).map(s=>({type:'radio',name:s.name.trim(),logo:s.favicon||'',group:(s.tags||'').split(',')[0]||'기타',tags:s.tags||'',url:s.url_resolved||s.url,cc:(s.countrycode||'').toLowerCase(),q:s.bitrate?s.bitrate+'kbps':'',key:s.stationuuid}));
-}
-
-const TV_GENRES=['news','general','entertainment','movies','series','sports','music','kids','documentary','animation','education','business','lifestyle','cooking','travel','science','religious','weather','comedy','culture','classic','family','shop'];
-const RADIO_GENRES=['pop','news','rock','jazz','classical','talk','k-pop','dance','electronic','country','hits','sports','chill','lofi','80s','90s'];
-
 async function refresh(){
   const list=$('list');list.innerHTML='<div class="empty">불러오는 중…</div>';
   S.cat='all';S.shown=PAGE;
-  try{S.items=S.mode==='tv'?await loadTV():await loadRadio()}catch(e){S.items=[];list.innerHTML='<div class="empty">채널 목록을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>';return}
+  try{const all=await load();S.items=all.filter(usable);S.hidden=all.length-S.items.length}
+  catch{S.items=[];S.hidden=0;list.innerHTML='<div class="empty">목록을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>';return}
   render();
 }
 
+/* ---------- list ---------- */
 function header(){
-  const c=S.countries.find(x=>x.code===S.country);
-  $('cFlag').textContent=c?c.flag:flagOf(S.country);
-  $('cName').textContent=c?c.name:(S.country||'').toUpperCase();
-  $('bCountry').style.display=S.browse==='country'&&!S.favView?'':'none';
+  $('cFlag').textContent=flagOf(S.country);$('cName').textContent=nameOf(S.country);
+  $('bCountry').parentElement.style.display=S.browse==='country'&&!S.fav?'':'none';
+  $('cCnt').textContent=S.items.length+'개 '+KIND[S.kind].unit;
 }
-
 function filtered(){
-  let it=S.favView?favs.filter(f=>f.type===S.mode):S.items;
-  if(S.cat!=='all')it=it.filter(x=>S.mode==='tv'?x.group.split(';').includes(S.cat):x.tags.split(',').includes(S.cat));
-  const q=S.q.trim().toLowerCase();if(q)it=it.filter(x=>x.name.toLowerCase().includes(q)||(x.group||'').toLowerCase().includes(q));
+  let it=S.fav?favs.filter(f=>f.kind===S.kind):S.items;
+  if(S.cat!=='all')it=it.filter(x=>(x.c||[]).includes(S.cat));
+  const q=S.q.trim().toLowerCase();if(q)it=it.filter(x=>x.n.toLowerCase().includes(q)||(x.c||[]).some(c=>ko(c).includes(q)||c.includes(q)));
   return it;
 }
-
 function renderCats(){
   const box=$('cats');
-  if(S.browse==='genre'&&!S.favView){
-    const gs=S.mode==='tv'?TV_GENRES:RADIO_GENRES;
-    box.innerHTML=gs.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g===S.genre}">${esc(S.mode==='tv'?catKo(g):g)}</button>`).join('');
+  if(S.browse==='genre'&&!S.fav){
+    const gs=Object.keys(META.genres[S.kind]||{});
+    box.innerHTML=gs.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g===S.genre}">${esc(ko(g))}</button>`).join('');
     return;
   }
-  const src=S.favView?favs.filter(f=>f.type===S.mode):S.items,cnt={};
-  for(const x of src)for(const g of (S.mode==='tv'?x.group.split(';'):x.tags.split(',').slice(0,2)))if(g)cnt[g]=(cnt[g]||0)+1;
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,S.mode==='tv'?30:14);
-  box.innerHTML=`<button class="chip" data-c="all" aria-pressed="${S.cat==='all'}">전체 ${src.length}</button>`+top.map(([g,n])=>`<button class="chip" data-c="${esc(g)}" aria-pressed="${S.cat===g}">${esc(S.mode==='tv'?catKo(g):g)} ${n}</button>`).join('');
+  const src=S.fav?favs.filter(f=>f.kind===S.kind):S.items,cnt={};
+  for(const x of src)for(const g of x.c||[])cnt[g]=(cnt[g]||0)+1;
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,30);
+  box.innerHTML=top.length?`<button class="chip" data-c="all" aria-pressed="${S.cat==='all'}">전체 ${src.length}</button>`+top.map(([g,n])=>`<button class="chip" data-c="${esc(g)}" aria-pressed="${S.cat===g}">${esc(ko(g))} ${n}</button>`).join(''):'';
 }
-
-function itemHTML(x,i){
-  const ini=esc((x.name||'?').replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase());
-  const lg=x.logo?`<img src="${esc(x.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createTextNode('${ini}'))">`:ini;
-  const sub=[x.cc&&(S.browse==='genre'||S.favView)?flagOf(x.cc)+' '+(regionKo(x.cc)||''):'',S.mode==='tv'?x.group.split(';').map(catKo).join(' · '):x.tags.split(',').slice(0,3).join(' · ')].filter(Boolean).join('  ');
-  const tags=(x.geo?'<span class="tag geo">지역제한</span>':'')+(x.n247?'<span class="tag">상시 아님</span>':'')+(x.q?`<span class="tag">${esc(x.q)}</span>`:'');
-  const cur=S.cur&&favKey(S.cur)===favKey(x);
-  return `<div class="ch${cur?' cur':''}" data-i="${i}"><button class="lg" data-play="${i}" aria-label="${esc(x.name)} 재생" style="border:0;cursor:pointer">${lg}</button><button class="nm" data-play="${i}" style="text-align:left">${''}<b>${esc(x.name)}</b><small>${tags}${esc(sub)}</small></button><button class="star${isFav(x)?' on':''}" data-fav="${i}" aria-label="즐겨찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></button></div>`;
+const hue=s=>{let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))>>>0;return h%360};
+const badge=x=>`<span class="lg" style="background:hsl(${hue(x.n)} 45% 26%)">${esc((x.n||'?').replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase()||'TV')}</span>`;
+function subOf(x){
+  const parts=[];
+  if(S.browse==='genre'||S.fav)parts.push(flagOf(x.cc)+' '+nameOf(x.cc));
+  if(x.c)parts.push(x.c.map(ko).join(' · '));
+  return parts.join('  ');
 }
 let view=[];
+function itemHTML(x,i){
+  const tags=(x.g?'<span class="tag geo">지역제한</span>':'')+(x.y&&!x.s?'<span class="tag yt">YouTube</span>':'');
+  const cur=S.cur&&keyOf(S.cur)===keyOf(x);
+  return `<div class="ch${cur?' cur':''}" data-i="${i}"><button class="lg" data-play="${i}" aria-label="${esc(x.n)} 재생" style="padding:0;background:none">${badge(x)}</button><button class="nm" data-play="${i}"><b>${esc(x.n)}</b><small>${tags}${esc(subOf(x))}</small></button><button class="star${isFav(x)?' on':''}" data-fav="${i}" aria-label="즐겨찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></button></div>`;
+}
 function render(){
   header();renderCats();
   view=filtered();
-  const t=S.favView?'즐겨찾기':S.browse==='genre'?(S.mode==='tv'?catKo(S.genre):S.genre)+' 채널':(S.mode==='tv'?'TV 채널':'라디오 방송');
-  $('lTitle').textContent=t;$('lCount').textContent=view.length+'개';
-  $('cCnt').textContent=S.browse==='country'?S.items.length+'개 '+(S.mode==='tv'?'채널':'방송'):'';
-  if(!view.length){$('list').innerHTML=`<div class="empty">${S.favView?'아직 즐겨찾기가 없어요. 채널 옆 별을 눌러 추가해 보세요.':S.q?'검색 결과가 없어요.':'이 나라는 아직 등록된 '+(S.mode==='tv'?'채널':'방송')+'이 없어요.'}</div>`;return}
+  $('lTitle').textContent=S.fav?'즐겨찾기':S.browse==='genre'?ko(S.genre)+' · 전 세계':KIND[S.kind].list;
+  $('lCount').textContent=view.length+'개'+(S.hidden&&!S.fav?` · 안 나오는 ${S.hidden}개 숨김`:'');
+  if(!view.length){
+    const other=Object.keys(KIND).filter(k=>k!==S.kind&&countOf(k,S.country)).map(k=>`${KIND[k].list} ${countOf(k,S.country)}개`).join(', ');
+    $('list').innerHTML=`<div class="empty">${S.fav?'아직 즐겨찾기가 없어요. 채널 옆 별을 눌러 추가해 보세요.':S.q?'검색 결과가 없어요.':`${esc(nameOf(S.country))}에는 지금 볼 수 있는 ${KIND[S.kind].unit}이 없어요.`+(other&&S.browse==='country'?`<br>대신 ${esc(other)}가 있어요.`:'')}</div>`;return}
   $('list').innerHTML=view.slice(0,S.shown).map(itemHTML).join('')+(view.length>S.shown?`<button class="more" id="more">더 보기 (${view.length-S.shown}개 남음)</button>`:'');
 }
 
 /* ---------- player ---------- */
 const v=$('v');
-function showMsg(t,p){$('msgT').textContent=t;$('msgP').textContent=p;$('msg').hidden=false;$('spin').hidden=true}
-function stop(){if(S.hls){S.hls.destroy();S.hls=null}v.removeAttribute('src');try{v.load()}catch{}}
-function setNow(x){
-  $('now').hidden=false;$('nName').textContent=x.name;
-  const c=x.cc?flagOf(x.cc)+' '+(regionKo(x.cc)||x.cc.toUpperCase()):'';
-  $('nSub').textContent=[c,x.type==='tv'?x.group.split(';').map(catKo).join(' · '):x.tags.split(',').slice(0,3).join(' · '),x.q].filter(Boolean).join('  ·  ');
-  $('nLogo').innerHTML=x.logo?`<img src="${esc(x.logo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
-  $('nFav').classList.toggle('on',isFav(x));
-  document.title=x.name+' · WOW TV';
-  $('nPip').hidden=!(document.pictureInPictureEnabled&&x.type==='tv');
-  $('nCast').hidden=!(window.WebKitPlaybackTargetAvailabilityEvent||('remote' in v));
-}
-function play(x,attempt=0){
-  if(!x)return;
-  S.cur=x;S.tried=attempt;stop();
-  $('idle').hidden=true;$('msg').hidden=true;$('spin').hidden=false;
+let yt=null;
+function showMsg(t,p,next=true){$('msgT').textContent=t;$('msgP').textContent=p;$('mNext').hidden=!next;$('msg').hidden=false;$('spin').hidden=true}
+function stop(){
+  clearTimeout(S.to);
+  if(S.hls){S.hls.destroy();S.hls=null}
+  v.pause();v.removeAttribute('src');try{v.load()}catch{}
+  if(yt){yt.remove();yt=null}
   document.querySelector('.radio-art')?.remove();
-  if(x.type==='radio'){const a=document.createElement('div');a.className='radio-art';a.innerHTML=`<div>${x.logo?`<img src="${esc(x.logo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div class="eq"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i></div></div>`;a.style.pointerEvents='none';$('screen').insertBefore(a,$('spin'))}
-  setNow(x);
-  let url=x.url;
-  if(url.startsWith('http://'))url=attempt===0?'https://'+url.slice(7):url;
-  if(url.startsWith('http://')){showMsg('보안 정책으로 막힌 채널이에요','이 채널은 암호화되지 않은(http) 주소라 브라우저가 재생을 막았어요. 다른 채널을 골라 주세요.');return}
-  const isHls=/\.m3u8?(\?|$)/i.test(url)||x.type==='tv';
-  const native=v.canPlayType('application/vnd.apple.mpegurl');
-  if(isHls&&!native&&window.Hls&&Hls.isSupported()){
-    const h=new Hls({enableWorker:true,lowLatencyMode:true,manifestLoadingMaxRetry:1,levelLoadingMaxRetry:2});S.hls=h;
-    h.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){if(x.url.startsWith('http://')&&attempt===0)return play(x,1);if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&!h._rec){h._rec=1;h.recoverMediaError();return}fail(x)}});
-    h.loadSource(url);h.attachMedia(v);
-  }else{v.src=url}
-  v.muted=false;
-  v.play().catch(e=>{if(e&&e.name==='NotAllowedError'){v.muted=true;v.play().then(()=>toast('소리를 켜려면 볼륨 버튼을 눌러 주세요')).catch(()=>{$('spin').hidden=true})}});
-  clearTimeout(S.to);S.to=setTimeout(()=>{if(S.cur===x&&v.readyState<2&&$('msg').hidden)fail(x)},20000);
-  markCur();
-  const hash=`${x.type}/${S.browse==='genre'?'g-'+S.genre:S.country}/${encodeURIComponent(x.key)}`;
-  history.replaceState(null,'','#'+hash);
-  store.set('last',{mode:S.mode,browse:S.browse,country:S.country,genre:S.genre});
 }
-function fail(x){if(S.cur!==x)return;stop();showMsg('재생할 수 없어요',x.geo?'이 채널은 방송사가 다른 나라 접속을 막아 두었어요.':'채널이 지금 꺼져 있거나, 지역 제한 또는 브라우저 보안 정책 때문에 재생되지 않아요.')}
-v.addEventListener('playing',()=>{$('spin').hidden=true;$('msg').hidden=true});
-v.addEventListener('waiting',()=>{if(!$('msg').hidden)return;$('spin').hidden=false});
-v.addEventListener('error',()=>{const x=S.cur;if(!x||S.hls)return;if(x.url.startsWith('http://')&&S.tried===0)return play(x,1);fail(x)});
-function markCur(){document.querySelectorAll('.ch.cur').forEach(e=>e.classList.remove('cur'));const i=view.findIndex(x=>S.cur&&favKey(x)===favKey(S.cur));if(i>-1)document.querySelector(`.ch[data-i="${i}"]`)?.classList.add('cur')}
-function step(d){if(!view.length)return;let i=view.findIndex(x=>S.cur&&favKey(x)===favKey(S.cur));i=(i+d+view.length)%view.length;if(i>=S.shown){S.shown=i+PAGE;render()}play(view[i])}
+function srcs(x){return [...(x.s||[]).map(u=>({t:'h',u})),...(x.y||[]).map(u=>({t:'y',u}))]}
+function setNow(x){
+  $('now').hidden=false;$('nName').textContent=x.n;
+  $('nSub').textContent=[flagOf(x.cc)+' '+nameOf(x.cc),(x.c||[]).map(ko).join(' · ')].filter(Boolean).join('  ·  ');
+  $('nLogo').innerHTML=badge(x).replace('class="lg"','class="lg" style="width:100%;height:100%;border-radius:12px;display:grid;place-items:center"');
+  $('nFav').classList.toggle('on',isFav(x));
+  document.title=x.n+' · WOW TV';
+}
+function play(x,si=0){
+  if(!x)return;
+  const list=srcs(x);
+  if(si>=list.length)return fail(x);
+  S.cur=x;S.si=si;stop();hideGlobe();
+  document.body.classList.add('playing');
+  $('msg').hidden=true;$('spin').hidden=false;
+  setNow(x);
+  const src=list[si];
+  $('nPip').hidden=!(document.pictureInPictureEnabled&&src.t==='h'&&x.kind==='tv');
+  $('nCast').hidden=!(src.t==='h'&&(window.WebKitPlaybackTargetAvailabilityEvent||('remote' in v)));
+  if(src.t==='y'){
+    yt=document.createElement('iframe');yt.className='yt';
+    yt.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';yt.allowFullscreen=true;
+    yt.referrerPolicy='strict-origin-when-cross-origin';
+    yt.src=src.u+(src.u.includes('?')?'&':'?')+'autoplay=1&playsinline=1&rel=0&modestbranding=1';
+    yt.onload=()=>{$('spin').hidden=true};
+    $('screen').insertBefore(yt,$('spin'));
+  }else{
+    if(x.kind==='radio'){const a=document.createElement('div');a.className='radio-art';a.innerHTML=`<div><b>${esc(x.n)}</b><span style="color:var(--mute);font-size:13px">${esc(flagOf(x.cc)+' '+nameOf(x.cc))}</span><div class="eq"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i></div></div>`;$('screen').insertBefore(a,$('spin'))}
+    const isHls=/\.m3u8?(\?|$)/i.test(src.u)||(x.kind==='tv'&&!/\.(mp4|webm|mp3|aac|ogg)(\?|$)/i.test(src.u));
+    if(isHls&&!NATIVE&&HLSJS){
+      const h=new Hls({enableWorker:true,lowLatencyMode:true,manifestLoadingMaxRetry:1,levelLoadingMaxRetry:2,fragLoadingMaxRetry:2});S.hls=h;
+      h.on(Hls.Events.ERROR,(_,d)=>{if(!d.fatal||S.cur!==x||S.si!==si)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&!h._rec){h._rec=1;h.recoverMediaError();return}play(x,si+1)});
+      h.loadSource(src.u);h.attachMedia(v);
+    }else{v.src=src.u}
+    v.muted=false;
+    v.play().catch(e=>{if(e&&e.name==='NotAllowedError'){v.muted=true;v.play().then(()=>toast('소리를 켜려면 볼륨 버튼을 눌러 주세요')).catch(()=>{$('spin').hidden=true})}});
+    S.to=setTimeout(()=>{if(S.cur===x&&S.si===si&&v.readyState<2&&$('msg').hidden&&!v.paused)play(x,si+1)},15000);
+  }
+  markCur();
+  history.replaceState(null,'','#'+`${x.kind}/${S.fav?'fav':S.browse==='genre'?'g-'+S.genre:S.country}/${encodeURIComponent(x.i)}`);
+  store.set('last',{kind:S.kind,browse:S.browse,country:S.country,genre:S.genre});
+}
+function fail(x){
+  if(S.cur!==x)return;stop();
+  dead[keyOf(x)]=Date.now();store.set('dead',dead);
+  showMsg('재생이 안 되는 채널이에요',x.g?'방송사가 다른 나라 접속을 막아 둔 채널이에요. 목록에서 사흘 동안 숨길게요.':'지금 꺼져 있거나 막혀 있어요. 이 기기 목록에서 사흘 동안 숨길게요.');
+  const i=view.findIndex(y=>keyOf(y)===keyOf(x));
+  if(i>-1){S.items=S.items.filter(y=>keyOf(y)!==keyOf(x));S.hidden++;const keep=S.shown;render();S.shown=keep;S.nextIdx=i}
+}
+v.addEventListener('playing',()=>{$('spin').hidden=true;$('msg').hidden=true;clearTimeout(S.to)});
+v.addEventListener('waiting',()=>{if($('msg').hidden)$('spin').hidden=false});
+v.addEventListener('error',()=>{const x=S.cur;if(!x||S.hls||!v.getAttribute('src'))return;play(x,S.si+1)});
+function markCur(){document.querySelectorAll('.ch.cur').forEach(e=>e.classList.remove('cur'));const i=view.findIndex(x=>S.cur&&keyOf(x)===keyOf(S.cur));if(i>-1)document.querySelector(`.ch[data-i="${i}"]`)?.classList.add('cur')}
+function step(d){
+  if(!view.length)return;
+  let i=view.findIndex(x=>S.cur&&keyOf(x)===keyOf(S.cur));
+  if(i<0)i=(S.nextIdx??0)-(d>0?1:0);
+  S.nextIdx=null;i=(i+d+view.length)%view.length;
+  if(i>=S.shown){S.shown=i+PAGE;render()}
+  play(view[i]);
+}
+
+/* ---------- globe ---------- */
+const G={on:true,ready:false,rot:[-127,-20],spin:true,k:1};
+function showGlobe(){
+  stop();S.cur=null;document.body.classList.remove('playing');
+  $('now').hidden=true;$('msg').hidden=true;$('spin').hidden=true;$('globe').hidden=false;G.on=true;
+  document.title='WOW TV 와우티비';markCur();
+  if(!G.ready)initGlobe();else{G.resize();G.paint();G.select(S.country,true)}
+}
+function hideGlobe(){$('globe').hidden=true;G.on=false}
+async function initGlobe(){
+  if(G.busy)return;G.busy=true;
+  try{
+    await loadScript(LIB.d3);await loadScript(LIB.topo);
+    const world=await getJSON(LIB.world);
+    const feats=topojson.feature(world,world.objects.countries).features;
+    const byName={'Kosovo':'xk','N. Cyprus':'cy','Somaliland':'so'};
+    for(const f of feats)f.cc=N2A[String(+f.id)]||byName[f.properties.name]||null;
+    const box=$('globe');$('gLoad').remove();
+    const svg=d3.select(box).insert('svg','.ttl').attr('role','img').attr('aria-label','나라를 고르는 지구본');
+    const defs=svg.append('defs');
+    const og=defs.append('radialGradient').attr('id','gOc').attr('cx','38%').attr('cy','32%');
+    og.append('stop').attr('offset','0%').attr('stop-color','#24305a');og.append('stop').attr('offset','100%').attr('stop-color','#0a0f22');
+    const gl=defs.append('radialGradient').attr('id','gGl');
+    gl.append('stop').attr('offset','78%').attr('stop-color','rgba(255,45,85,0.28)');gl.append('stop').attr('offset','100%').attr('stop-color','rgba(255,45,85,0)');
+    const sh=defs.append('radialGradient').attr('id','gSh').attr('cx','35%').attr('cy','30%');
+    sh.append('stop').attr('offset','0%').attr('stop-color','rgba(255,255,255,0.10)');sh.append('stop').attr('offset','60%').attr('stop-color','rgba(255,255,255,0)');sh.append('stop').attr('offset','100%').attr('stop-color','rgba(0,0,0,0.35)');
+    const glow=svg.append('circle').attr('fill','url(#gGl)');
+    const proj=d3.geoOrthographic().clipAngle(90).precision(.5);
+    const path=d3.geoPath(proj);
+    const sphere=svg.append('path').datum({type:'Sphere'}).attr('fill','url(#gOc)');
+    const grat=svg.append('path').datum(d3.geoGraticule10()).attr('fill','none').attr('stroke','rgba(255,255,255,0.07)').attr('stroke-width',.6);
+    const cs=svg.append('g').selectAll('path').data(feats).join('path').attr('class','c');
+    const shade=svg.append('path').datum({type:'Sphere'}).attr('fill','url(#gSh)').attr('pointer-events','none');
+    const ramp=d3.interpolateRgbBasis(['#4d1426','#c81e47','#ff2d55','#ff8a3d','#ffd60a']);
+    let W=0,H=0,base=1;
+    G.resize=()=>{W=box.clientWidth;H=box.clientHeight;base=Math.min(W,H)/2*.86;svg.attr('viewBox',`0 0 ${W} ${H}`);proj.translate([W/2,H/2+8]).scale(base*G.k);glow.attr('cx',W/2).attr('cy',H/2+8);draw()};
+    function draw(){proj.rotate(G.rot);sphere.attr('d',path);grat.attr('d',path);cs.attr('d',path);shade.attr('d',path);glow.attr('r',proj.scale()*1.13)}
+    G.paint=()=>{
+      const cnt=META.count[S.kind]||{},mx=Math.max(1,...Object.values(cnt)),lm=Math.log(mx+1);
+      cs.attr('fill',f=>{const n=f.cc&&cnt[f.cc];return n?ramp(Math.log(n+1)/lm):'#262b3b'}).classed('has',f=>!!(f.cc&&cnt[f.cc]));
+      if(S.country)pill(S.country);
+    };
+    function pill(cc){
+      const n=countOf(S.kind,cc);
+      $('gFl').textContent=flagOf(cc);$('gNm').textContent=nameOf(cc);$('gN').textContent=n?`${n}개 ${KIND[S.kind].unit}`:`${KIND[S.kind].unit} 없음`;$('gPill').hidden=false;
+    }
+    G.select=(cc,fly)=>{
+      cs.classed('sel',f=>f.cc===cc);pill(cc);
+      const f=feats.find(f=>f.cc===cc);
+      if(f&&fly){G.spin=false;const c=d3.geoCentroid(f),r0=G.rot.slice(),r1=[-c[0],Math.max(-60,Math.min(60,-c[1]))];
+        d3.transition().duration(1000).ease(d3.easeCubicInOut).tween('r',()=>{const it=d3.interpolate(r0,r1);return t=>{G.rot=it(t);draw()}})}
+    };
+    const tip=$('gTip');
+    cs.on('pointermove',(e,f)=>{if(e.pointerType!=='mouse'||!f.cc)return;const r=box.getBoundingClientRect();tip.hidden=false;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';const n=countOf(S.kind,f.cc);tip.textContent=`${flagOf(f.cc)} ${nameOf(f.cc)} · ${n?n+'개':'없음'}`})
+      .on('pointerleave',()=>{tip.hidden=true})
+      .on('click',(e,f)=>{if(!f.cc)return;tip.hidden=true;pickCountry(f.cc,false)});
+    let lt=d3.zoomIdentity;
+    const zoom=d3.zoom().scaleExtent([.8,8]).clickDistance(7)
+      .on('start',()=>{G.spin=false})
+      .on('zoom',e=>{const t=e.transform;
+        if(Math.abs(t.k-lt.k)<1e-6){const s=57/proj.scale();G.rot=[G.rot[0]+(t.x-lt.x)*s,Math.max(-85,Math.min(85,G.rot[1]-(t.y-lt.y)*s))]}
+        lt=t;G.k=t.k;proj.scale(base*t.k);draw()});
+    svg.call(zoom).on('dblclick.zoom',null);
+    $('gIn').onclick=()=>svg.transition().duration(300).call(zoom.scaleBy,1.6);
+    $('gOut').onclick=()=>svg.transition().duration(300).call(zoom.scaleBy,1/1.6);
+    d3.timer(()=>{if(G.on&&G.spin&&!document.hidden){G.rot=[G.rot[0]+.15,G.rot[1]];draw()}});
+    new ResizeObserver(()=>{if(G.on)G.resize()}).observe(box);
+    G.ready=true;G.resize();G.paint();
+    const f0=feats.find(f=>f.cc===(S.country||HOME));if(f0){const c=d3.geoCentroid(f0);G.rot=[-c[0]-25,Math.max(-50,Math.min(50,-c[1]))];draw()}
+    cs.classed('sel',f=>f.cc===S.country);
+  }catch(e){const l=$('gLoad');if(l)l.textContent='지구본을 불러오지 못했어요. 아래 ☰ 목록에서 나라를 골라 주세요.'}
+  G.busy=false;
+}
+function pickCountry(cc,fly=true){
+  S.country=cc;S.browse='country';S.fav=false;$('bFav').classList.remove('on');
+  $('mCountry').setAttribute('aria-pressed',true);$('mGenre').setAttribute('aria-pressed',false);
+  store.set('country',cc);
+  if(G.ready)G.select(cc,fly);
+  refresh();
+}
+$('gGo').onclick=()=>{
+  if(matchMedia('(max-width:900px)').matches)$('side').scrollIntoView({behavior:'smooth'});
+  else{const first=$('list').querySelector('[data-play]');first?.focus()}
+};
+$('gList').onclick=()=>openSheet();
+$('bGlobe').onclick=()=>{showGlobe();scrollTo({top:0,behavior:'smooth'})};
 
 /* ---------- UI ---------- */
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1600)}
-function toggleFav(x){if(isFav(x))favs=favs.filter(f=>favKey(f)!==favKey(x));else favs.unshift({...x});store.set('favs',favs);toast(isFav(x)?'즐겨찾기에 추가했어요':'즐겨찾기에서 뺐어요');if(S.cur&&favKey(S.cur)===favKey(x))$('nFav').classList.toggle('on',isFav(x))}
-$('list').addEventListener('click',e=>{
-  const p=e.target.closest('[data-play]'),f=e.target.closest('[data-fav]');
-  if(e.target.id==='more'){S.shown+=PAGE;render();return}
-  if(f){const x=view[+f.dataset.fav];toggleFav(x);f.classList.toggle('on',isFav(x));if(S.favView)render();return}
-  if(p){play(view[+p.dataset.play]);if(matchMedia('(max-width:900px)').matches)window.scrollTo({top:0,behavior:'smooth'})}
-});
-$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.g){S.genre=b.dataset.g;refresh();}else{S.cat=b.dataset.c;S.shown=PAGE;render()}});
-function setMode(m){S.mode=m;$('tTv').setAttribute('aria-pressed',m==='tv');$('tRadio').setAttribute('aria-pressed',m==='radio');if(S.browse==='genre')S.genre=m==='tv'?'news':'pop';S.favView=false;$('bFav').classList.remove('on');refresh()}
-$('tTv').onclick=()=>setMode('tv');$('tRadio').onclick=()=>setMode('radio');
-function setBrowse(b){S.browse=b;S.favView=false;$('bFav').classList.remove('on');$('mCountry').setAttribute('aria-pressed',b==='country');$('mGenre').setAttribute('aria-pressed',b==='genre');refresh()}
-$('mCountry').onclick=()=>setBrowse('country');$('mGenre').onclick=()=>setBrowse('genre');
-$('bFav').onclick=()=>{S.favView=!S.favView;$('bFav').classList.toggle('on',S.favView);S.cat='all';S.shown=PAGE;render()};
-let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;S.shown=PAGE;render()},150)});
-async function randomCh(){
-  let pool=view.filter(x=>!x.geo);
-  if(!pool.length){S.browse='country';S.country=S.country||'kr';await refresh();pool=view.filter(x=>!x.geo)}
-  if(pool.length)play(pool[Math.floor(Math.random()*pool.length)]);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)}
+function toggleFav(x){
+  if(isFav(x))favs=favs.filter(f=>keyOf(f)!==keyOf(x));else favs.unshift({...x});
+  store.set('favs2',favs);toast(isFav(x)?'즐겨찾기에 추가했어요':'즐겨찾기에서 뺐어요');
+  if(S.cur&&keyOf(S.cur)===keyOf(x))$('nFav').classList.toggle('on',isFav(x));
 }
-$('bRand').onclick=randomCh;$('idleRand').onclick=randomCh;
-$('mNext').onclick=()=>step(1);$('mRetry').onclick=()=>play(S.cur,0);
+$('list').addEventListener('click',e=>{
+  if(e.target.id==='more'){S.shown+=PAGE;render();return}
+  const p=e.target.closest('[data-play]'),f=e.target.closest('[data-fav]');
+  if(f){const x=view[+f.dataset.fav];toggleFav(x);f.classList.toggle('on',isFav(x));if(S.fav)render();return}
+  if(p){play(view[+p.dataset.play]);if(matchMedia('(max-width:900px)').matches)scrollTo({top:0,behavior:'smooth'})}
+});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.g){S.genre=b.dataset.g;refresh()}else{S.cat=b.dataset.c;S.shown=PAGE;render()}});
+function setKind(k){
+  S.kind=k;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  if(S.browse==='genre')S.genre=KIND[k].def;
+  S.fav=false;$('bFav').classList.remove('on');$('q').placeholder=k==='tv'?'채널 검색':k==='radio'?'라디오 검색':'웹캠 검색';
+  if(G.ready)G.paint();
+  refresh();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setKind(b.dataset.k));
+function setBrowse(b){S.browse=b;S.fav=false;$('bFav').classList.remove('on');$('mCountry').setAttribute('aria-pressed',b==='country');$('mGenre').setAttribute('aria-pressed',b==='genre');if(b==='genre'&&!(S.genre in (META.genres[S.kind]||{})))S.genre=KIND[S.kind].def;refresh()}
+$('mCountry').onclick=()=>setBrowse('country');$('mGenre').onclick=()=>setBrowse('genre');
+$('bFav').onclick=()=>{S.fav=!S.fav;$('bFav').classList.toggle('on',S.fav);S.cat='all';S.shown=PAGE;render()};
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;S.shown=PAGE;render()},150)});
+$('mNext').onclick=()=>step(1);$('mRetry').onclick=()=>{if(!S.cur)return;delete dead[keyOf(S.cur)];store.set('dead',dead);play(S.cur,0)};
 $('nFav').onclick=()=>S.cur&&toggleFav(S.cur);
 $('nShare').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('링크를 복사했어요')}catch{toast('주소창의 링크를 복사해 주세요')}};
 $('nPip').onclick=async()=>{try{document.pictureInPictureElement?await document.exitPictureInPicture():await v.requestPictureInPicture()}catch{toast('이 브라우저는 화면 속 화면을 지원하지 않아요')}};
 $('nCast').onclick=async()=>{try{if(v.webkitShowPlaybackTargetPicker)v.webkitShowPlaybackTargetPicker();else await v.remote.prompt()}catch{toast('이 채널은 TV로 보낼 수 없어요')}};
-$('home').onclick=e=>{e.preventDefault();stop();S.cur=null;$('idle').hidden=false;$('msg').hidden=true;$('spin').hidden=true;$('now').hidden=true;document.querySelector('.radio-art')?.remove();history.replaceState(null,'',location.pathname);document.title='WOW TV 와우티비';markCur()};
+$('home').onclick=e=>{e.preventDefault();history.replaceState(null,'',location.pathname);showGlobe();scrollTo({top:0,behavior:'smooth'})};
+$('bCountry').onclick=()=>openSheet();
 
-/* country sheet */
-function renderGrid(){const q=$('cq').value.trim().toLowerCase();$('cGrid').innerHTML=S.countries.filter(c=>!q||c.name.toLowerCase().includes(q)||c.en.toLowerCase().includes(q)||c.code===q).map(c=>`<button class="cty" data-c="${esc(c.code)}" aria-pressed="${c.code===S.country}"><span class="fl">${esc(c.flag)}</span><span>${esc(c.name)}</span></button>`).join('')}
+/* country sheet: every country in the world */
+function renderGrid(){
+  const q=$('cq').value.trim().toLowerCase();
+  const all=Object.keys(META.countries).map(cc=>({cc,ko:nameOf(cc),en:META.countries[cc][0],n:countOf(S.kind,cc)}));
+  all.sort((a,b)=>(!b.n-!a.n)||a.ko.localeCompare(b.ko,'ko'));
+  $('cGrid').innerHTML=all.filter(c=>!q||c.ko.toLowerCase().includes(q)||c.en.toLowerCase().includes(q)||c.cc===q).map(c=>`<button class="cty${c.n?'':' zero'}" data-c="${esc(c.cc)}" aria-pressed="${c.cc===S.country}"><span class="fl">${flagOf(c.cc)}</span><span>${esc(c.ko)}</span><em>${c.n||'–'}</em></button>`).join('');
+}
 const sheet=$('sheet');
-$('bCountry').onclick=()=>{sheet.classList.add('open');$('cq').value='';renderGrid();if(matchMedia('(min-width:760px)').matches)$('cq').focus()};
+function openSheet(){sheet.classList.add('open');$('cq').value='';renderGrid();if(matchMedia('(min-width:760px)').matches)$('cq').focus()}
 $('cClose').onclick=()=>sheet.classList.remove('open');
-sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open');const b=e.target.closest('.cty');if(b){S.country=b.dataset.c;S.browse='country';$('mCountry').setAttribute('aria-pressed',true);$('mGenre').setAttribute('aria-pressed',false);sheet.classList.remove('open');store.set('country',S.country);refresh()}});
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open');const b=e.target.closest('.cty');if(b){sheet.classList.remove('open');pickCountry(b.dataset.c,true)}});
 $('cq').addEventListener('input',renderGrid);
-addEventListener('keydown',e=>{if(e.key==='Escape')sheet.classList.remove('open');if(/input/i.test(document.activeElement?.tagName))return;if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();step(1)}if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();step(-1)}if(e.key==='f'&&S.cur){(v.requestFullscreen||v.webkitEnterFullscreen)?.call(v)}});
-const ro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px'));ro.observe($('hdr'));
+addEventListener('keydown',e=>{if(e.key==='Escape')sheet.classList.remove('open');if(/input/i.test(document.activeElement?.tagName))return;if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();step(1)}if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();step(-1)}});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px')).observe($('hdr'));
 $('yr').textContent=new Date().getFullYear();
 
 /* boot */
 (async()=>{
-  await loadCountries();
-  const reg=(navigator.language||'').split('-')[1];
-  S.country=store.get('country',null)||(reg&&S.countries.some(c=>c.code===reg.toLowerCase())?reg.toLowerCase():'kr');
-  const m=location.hash.slice(1).split('/');
-  let want=null;
-  if(m[0]==='tv'||m[0]==='radio'){S.mode=m[0];$('tTv').setAttribute('aria-pressed',S.mode==='tv');$('tRadio').setAttribute('aria-pressed',S.mode==='radio');if(m[1]?.startsWith('g-')){S.browse='genre';S.genre=m[1].slice(2);$('mCountry').setAttribute('aria-pressed',false);$('mGenre').setAttribute('aria-pressed',true)}else if(m[1])S.country=m[1];want=m[2]?decodeURIComponent(m[2]):null}
+  try{META=await getJSON(DATA+'meta.json')}catch{$('list').innerHTML='<div class="empty">채널 정보를 불러오지 못했어요. 새로고침해 주세요.</div>';return}
+  HOME=detectHome();
+  const d=new Date(META.updated);if(!isNaN(d))$('upd').textContent='채널 목록 업데이트: '+d.toLocaleDateString('ko-KR');
+  S.country=store.get('country',null)||HOME;
+  if(!META.countries[S.country])S.country=HOME;
+  const m=location.hash.slice(1).split('/');let want=null;
+  if(KIND[m[0]]){
+    S.kind=m[0];document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.kind));
+    if(m[1]?.startsWith('g-')){S.browse='genre';S.genre=m[1].slice(2);$('mCountry').setAttribute('aria-pressed',false);$('mGenre').setAttribute('aria-pressed',true)}
+    else if(m[1]&&META.countries[m[1]])S.country=m[1];
+    want=m[2]?decodeURIComponent(m[2]):null;
+  }
   await refresh();
-  if(want){const x=S.items.find(i=>i.key===want)||S.items.find(i=>i.key.split('~')[0]===want.split('~')[0]);if(x)play(x)}
+  const x=want&&(S.items.find(i=>i.i===want)||favs.find(f=>f.i===want));
+  if(x)play(x);else initGlobe();
 })();
 }
 </script>
