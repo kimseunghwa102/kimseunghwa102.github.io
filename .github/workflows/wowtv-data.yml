@@ -1,6 +1,6 @@
 # WOW TV: daily channel check.
 # Once a day this rebuilds wowtv/data from the public famelack-data list (MIT),
-# tests every TV stream, and commits the new list only if it changed.
+# tests every TV stream and YouTube video (drops ones that cannot play inside our page), and commits the new list only if it changed.
 # A safety check skips the commit if the new list lost more than half its channels.
 name: WOW TV daily channel check
 
