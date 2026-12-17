@@ -48,7 +48,7 @@ main{max-width:1320px;margin:0 auto;padding:16px;display:grid;grid-template-colu
 .screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 @media(max-width:900px){.screen{border-radius:0;border-left:0;border-right:0}body:not(.playing) .screen{aspect-ratio:auto;height:min(118vw,64vh)}}
 video{width:100%;height:100%;display:block;background:#000}
-.yt{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#000}
+iframe.yt{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#000}
 .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(0,0,0,.84);z-index:6}
 .msg h3{margin:0 0 6px;font-size:18px}
 .msg p{margin:0 0 14px;color:var(--mute);font-size:14px;max-width:420px}
@@ -124,7 +124,7 @@ video{width:100%;height:100%;display:block;background:#000}
 .ch .nm small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:5px;background:var(--p2);color:var(--mute);margin-right:4px}
 .tag.geo{color:#ffb4c2;background:#3b1520}
-.tag.yt{color:#ffd0d0;background:#3a1212}
+.tag.ytb{color:#ffd0d0;background:#3a1212}
 .star{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--mute)}
 .star.on{color:var(--yel)}
 .empty{padding:28px 12px;text-align:center;color:var(--mute);background:var(--p1);border-radius:12px}
@@ -227,7 +227,7 @@ footer .brand b{font-size:20px}
   <div class="in">
     <div>
       <a class="brand" href="#"><span class="mark logo">W</span><b class="logo">WOW<i>TV</i></b></a>
-      <p>와우티비는 인터넷에 공개된 무료 방송을 모아 보여주는 안내 사이트예요. 영상을 직접 저장하거나 재송출하지 않아요. 재생이 안 되는 채널은 매일 자동으로 점검해서 목록에서 빼고, 이 기기에서 재생에 실패한 채널도 사흘 동안 숨겨요.</p>
+      <p>와우티비는 인터넷에 공개된 무료 방송을 모아 보여주는 안내 사이트예요. 영상을 직접 저장하거나 재송출하지 않아요. 채널 목록은 공개 점검에서 끊긴 것으로 확인된 채널을 뺀 목록이고, 이 기기에서 재생에 실패한 채널도 사흘 동안 숨겨요.</p>
       <p>채널 데이터: <a href="https://github.com/famelack/famelack-data" target="_blank" rel="noopener">famelack-data</a> (MIT 라이선스, © Famelack, <a href="data/LICENSE-famelack-data.txt" target="_blank">라이선스 전문</a>) · 원 출처: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> · 지도: Natural Earth / world-atlas · 재생: hls.js</p>
       <p id="upd"></p>
     </div>
@@ -342,7 +342,7 @@ function subOf(x){
 }
 let view=[];
 function itemHTML(x,i){
-  const tags=(x.g?'<span class="tag geo">지역제한</span>':'')+(x.y&&!x.s?'<span class="tag yt">YouTube</span>':'');
+  const tags=(x.g?'<span class="tag geo">지역제한</span>':'')+(x.y&&!x.s?'<span class="tag ytb">YouTube</span>':'');
   const cur=S.cur&&keyOf(S.cur)===keyOf(x);
   return `<div class="ch${cur?' cur':''}" data-i="${i}"><button class="lg" data-play="${i}" aria-label="${esc(x.n)} 재생" style="padding:0;background:none">${badge(x)}</button><button class="nm" data-play="${i}"><b>${esc(x.n)}</b><small>${tags}${esc(subOf(x))}</small></button><button class="star${isFav(x)?' on':''}" data-fav="${i}" aria-label="즐겨찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg></button></div>`;
 }
