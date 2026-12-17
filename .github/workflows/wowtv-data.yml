@@ -1,0 +1,65 @@
+# WOW TV: daily channel check.
+# Once a day this rebuilds wowtv/data from the public famelack-data list (MIT),
+# tests every TV stream, and commits the new list only if it changed.
+# A safety check skips the commit if the new list lost more than half its channels.
+name: WOW TV daily channel check
+
+on:
+  schedule:
+    - cron: "0 19 * * *"   # 02:00 in Vietnam (UTC+7)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wowtv-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the public channel list
+        run: git clone --depth 1 https://github.com/famelack/famelack-data /tmp/famelack-data
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild and test channels
+        env:
+          PROBE: "1"
+        run: python3 -I wowtv/tools/build_data.py /tmp/famelack-data /tmp/wowtv-data
+
+      - name: Safety check
+        run: |
+          python3 -I - <<'PY'
+          import json, sys
+          def tv(p):
+              try:
+                  return sum(json.load(open(p))['count'].get('tv', {}).values())
+              except Exception:
+                  return 0
+          old, new = tv('wowtv/data/meta.json'), tv('/tmp/wowtv-data/meta.json')
+          print(f'TV channels: before {old}, after {new}')
+          if new == 0 or (old and new < old * 0.5):
+              sys.exit('New list is much smaller than before, keeping the old one.')
+          PY
+
+      - name: Commit if changed
+        run: |
+          rm -rf wowtv/data
+          cp -r /tmp/wowtv-data wowtv/data
+          git add -A wowtv/data
+          if git diff --cached --quiet -- wowtv/data ':!wowtv/data/meta.json'; then
+            echo "No channel changes today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "WOW TV: daily channel check"
+          git push
